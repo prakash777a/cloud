@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MediVerse Hospital Doctors — Find expert specialists across 50+ medical disciplines. Book online appointments with India's top physicians.">
+  <title>Our Doctors — MediVerse Hospital</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Emergency Ticker -->
+  <div class="emergency-ticker">
+    <div class="ticker-label"><i class="fa-solid fa-triangle-exclamation"></i> EMERGENCY</div>
+    <div class="ticker-track">
+      <div class="ticker-inner">
+        <span class="ticker-item"><i class="fa-solid fa-phone"></i> 24/7 Emergency: +91-1800-000-0000</span>
+        <span class="ticker-item"><i class="fa-solid fa-ambulance"></i> Ambulance Services Available Round the Clock</span>
+        <span class="ticker-item"><i class="fa-solid fa-stethoscope"></i> New Cardiology Wing Now Open</span>
+        <span class="ticker-item"><i class="fa-solid fa-phone"></i> 24/7 Emergency: +91-1800-000-0000</span>
+        <span class="ticker-item"><i class="fa-solid fa-ambulance"></i> Ambulance Services Available Round the Clock</span>
+        <span class="ticker-item"><i class="fa-solid fa-stethoscope"></i> New Cardiology Wing Now Open</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">🏥</div>
+        <div class="logo-text">
+          <span class="logo-name">MediVerse</span>
+          <span class="logo-tagline">Hospital & Research</span>
+        </div>
+      </a>
+      <ul class="nav-menu" id="nav-menu" role="menubar">
+        <li role="none"><a href="index.html" class="nav-link" id="nav-home" role="menuitem">Home</a></li>
+        <li role="none"><a href="specialties.html" class="nav-link" id="nav-specialties" role="menuitem">Specialties</a></li>
+        <li role="none"><a href="doctors.html" class="nav-link active" id="nav-doctors" role="menuitem">Doctors</a></li>
+        <li role="none"><a href="services.html" class="nav-link" id="nav-services" role="menuitem">Services</a></li>
+        <li role="none"><a href="ai-health.html" class="nav-link" id="nav-ai" role="menuitem">AI Health</a></li>
+        <li role="none"><a href="appointments.html" class="nav-link" id="nav-appointments" role="menuitem">Appointments</a></li>
+        <li role="none"><a href="patient-portal.html" class="nav-link" id="nav-portal" role="menuitem">Patient Portal</a></li>
+        <li role="none"><a href="blog.html" class="nav-link" id="nav-blog" role="menuitem">Blog</a></li>
+        <li role="none"><a href="contact.html" class="nav-link" id="nav-contact" role="menuitem">Contact</a></li>
+        <li role="none"><a href="appointments.html" class="nav-link nav-cta" id="nav-book" role="menuitem">Book Now</a></li>
+      </ul>
+      <div class="nav-controls" role="toolbar">
+        <div class="font-size-controls">
+          <button class="font-btn" data-size="A">A</button>
+          <button class="font-btn active" data-size="A+">A+</button>
+          <button class="font-btn" data-size="A++">A++</button>
+        </div>
+        
+        <button class="nav-btn" id="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+      </div>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <section class="page-hero" aria-label="Doctors page header">
+    <div class="page-hero-mesh" aria-hidden="true"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>Our Doctors</span>
+      </div>
+      <h1 class="page-hero-title">Meet Our <span style="background:var(--gradient-accent);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Expert Specialists</span></h1>
+      <p class="page-hero-desc">300+ world-class doctors across 50+ specialties — each committed to delivering compassionate, evidence-based care.</p>
+    </div>
+  </section>
+
+  <!-- Search & Filter -->
+  <section class="section" style="padding-top:48px;padding-bottom:0">
+    <div class="section-inner">
+      <div class="search-filter-bar animate-on-scroll">
+        <div class="search-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" class="search-input" id="doctor-search" placeholder="Search by name, specialty..." aria-label="Search doctors">
+        </div>
+        <div class="filter-chips" role="group" aria-label="Filter by specialty">
+          <button class="filter-chip active" data-filter="all">All</button>
+          <button class="filter-chip" data-filter="cardiology">Cardiology</button>
+          <button class="filter-chip" data-filter="neurology">Neurology</button>
+          <button class="filter-chip" data-filter="orthopedic">Orthopedics</button>
+          <button class="filter-chip" data-filter="oncology">Oncology</button>
+          <button class="filter-chip" data-filter="pediatric">Pediatrics</button>
+          <button class="filter-chip" data-filter="dermatology">Dermatology</button>
+          <button class="filter-chip" data-filter="gynecology">Gynecology</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Doctors Grid -->
+  <section class="section" style="padding-top:32px">
+    <div class="section-inner">
+      <div class="doctors-grid" id="all-doctors-grid">
+        <!-- JS populated -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:16px;display:inline-flex">
+          <div class="logo-icon">🏥</div>
+          <div class="logo-text"><span class="logo-name">MediVerse</span><span class="logo-tagline">Hospital & Research</span></div>
+        </a>
+        <p class="footer-desc">World-class multispecialty healthcare institution committed to delivering exceptional medical care.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="specialties.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Specialties</a>
+          <a href="doctors.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Find a Doctor</a>
+          <a href="appointments.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Book Appointment</a>
+          <a href="services.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Services</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <a href="tel:+911800000000" class="footer-link"><i class="fa-solid fa-phone"></i> +91-1800-000-0000</a>
+          <a href="mailto:info@mediverse.in" class="footer-link"><i class="fa-solid fa-envelope"></i> info@mediverse.in</a>
+          <a href="contact.html" class="footer-link"><i class="fa-solid fa-location-dot"></i> New Delhi, India</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 MediVerse Hospital & Research. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#" class="footer-bottom-link">Privacy Policy</a>
+        <a href="#" class="footer-bottom-link">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="fab-container">
+    <button id="whatsapp-btn" class="fab-btn fab-whatsapp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+    <button id="chat-fab" class="fab-btn fab-chat" aria-label="AI Chat"><i class="fa-solid fa-robot"></i></button>
+  </div>
+  <div class="chat-widget" id="chat-widget">
+    <div class="widget-header">
+      <div class="widget-avatar"><i class="fa-solid fa-robot"></i></div>
+      <div><div class="widget-title">MedBot AI</div><div class="widget-subtitle">Ask me anything</div></div>
+      <button class="widget-close" id="widget-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="widget-messages" id="widget-messages" role="log" aria-live="polite"></div>
+    <div class="widget-input-area">
+      <input type="text" class="widget-input" id="widget-input" placeholder="Type a message..." aria-label="Chat message">
+      <button class="widget-send" id="widget-send" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <div id="doctor-modal" class="modal-overlay"></div>
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+  <script>
+    const allDoctors = [
+      {
+        id: 1,
+        name: 'Dr. Arjun Mehta',
+        specialty: 'Interventional Cardiology',
+        experience: '22 Years',
+        rating: 4.9,
+        reviews: 1240,
+        languages: ['English', 'Hindi', 'Gujarati'],
+        img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=300&fit=crop&q=80',
+        available: true,
+        dataSpecialty: 'cardiology',
+        bio: 'Dr. Arjun Mehta is a pioneer in interventional cardiology with over 22 years of experience. He has performed over 8,000 cardiac catheterization procedures and is a fellow of the American College of Cardiology.',
+        achievements: ['FACC – Fellow, American College of Cardiology','Padma Shri Awardee 2022','Ex-Director, AIIMS Cardiology','Author of 120+ peer-reviewed papers','8,000+ cardiac interventions','Gold Medal, MBBS – Delhi University'],
+        availability: [{day:'Mon',available:true,time:'9-1pm'},{day:'Tue',available:true,time:'2-6pm'},{day:'Wed',available:false,time:'Off'},{day:'Thu',available:true,time:'9-1pm'},{day:'Fri',available:true,time:'2-6pm'},{day:'Sat',available:true,time:'9-12'},{day:'Sun',available:false,time:'Off'}],
+        reviews: [{name:'Ramesh Kumar',rating:5,date:'Mar 2024',text:'Dr. Mehta saved my life. His expertise and calm demeanor during my procedure was remarkable.'},{name:'Sunita Patel',rating:5,date:'Feb 2024',text:'Best cardiologist in India. Very thorough, explains everything clearly.'}]
+      },
+      {
+        id: 2,
+        name: 'Dr. Priya Krishnamurthy',
+        specialty: 'Neurosurgery',
+        experience: '18 Years',
+        rating: 4.8,
+        reviews: 890,
+        languages: ['English', 'Tamil', 'Hindi'],
+        img: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=300&fit=crop&q=80',
+        available: true,
+        dataSpecialty: 'neurology',
+        bio: 'Dr. Priya Krishnamurthy is one of India\'s leading neurosurgeons, renowned for minimally invasive spine surgeries and brain tumor resections. She trained at Mayo Clinic, USA.',
+        achievements: ['Fellowship – Mayo Clinic, USA','Best Neurosurgeon – FOGSI 2023','Pioneer in Endoscopic Brain Surgery','5,000+ successful neurosurgeries','TED Talk on Neuroscience','Nominated – Forbes Healthcare'],
+        availability: [{day:'Mon',available:false,time:'Surgery'},{day:'Tue',available:true,time:'10-2pm'},{day:'Wed',available:true,time:'9-1pm'},{day:'Thu',available:false,time:'Surgery'},{day:'Fri',available:true,time:'2-6pm'},{day:'Sat',available:true,time:'9-12'},{day:'Sun',available:false,time:'Off'}],
+        reviews: [{name:'James Wilson',rating:5,date:'Apr 2024',text:'Dr. Priya removed my brain tumor with exceptional precision.'},{name:'Meera Nair',rating:5,date:'Jan 2024',text:'Incredibly skilled and compassionate. Explained every step.'}]
+      },
+      {
+        id: 3,
+        name: 'Dr. Sanjay Gupta',
+        specialty: 'Orthopedic Surgery',
+        experience: '20 Years',
+        rating: 4.9,
+        reviews: 1100,
+        languages: ['English', 'Hindi', 'Punjabi'],
+        img: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400&h=300&fit=crop&q=80',
+        available: false,
+        dataSpecialty: 'orthopedic',
+        bio: 'Dr. Sanjay Gupta is a renowned orthopedic surgeon specializing in joint replacements and sports injuries. Pioneer of robotic knee replacement surgery in India.',
+        achievements: ['Robotic Surgery Expert – Asia Pacific','Ex-Team Doctor – Indian Cricket Team','6,000+ joint replacement surgeries','Visiting Professor – Oxford','Best Orthopedic Surgeon 2022-23','Co-author: Robotic Orthopedics'],
+        availability: [{day:'Mon',available:true,time:'9-1pm'},{day:'Tue',available:false,time:'Surgery'},{day:'Wed',available:true,time:'2-6pm'},{day:'Thu',available:true,time:'9-1pm'},{day:'Fri',available:false,time:'Surgery'},{day:'Sat',available:false,time:'Off'},{day:'Sun',available:false,time:'Off'}],
+        reviews: [{name:'Vikram Singh',rating:5,date:'Mar 2024',text:'Bilateral knee replacement. Walking normally after 5 years of pain.'},{name:'Lisa Fernandez',rating:4,date:'Feb 2024',text:'Very professional. Shoulder surgery was a complete success.'}]
+      },
+      {
+        id: 4,
+        name: 'Dr. Anjali Sharma',
+        specialty: 'Oncology & Hematology',
+        experience: '15 Years',
+        rating: 4.8,
+        reviews: 760,
+        languages: ['English', 'Hindi', 'Bengali'],
+        img: 'https://images.unsplash.com/photo-1651008376811-b90baee60c1f?w=400&h=300&fit=crop&q=80',
+        available: true,
+        dataSpecialty: 'oncology',
+        bio: 'Dr. Anjali Sharma is a celebrated oncologist with expertise in breast cancer, lymphoma, and leukemia. She leads the research division at MediVerse Cancer Institute.',
+        achievements: ['DSc from Oxford University','Best Oncologist – India Today 2023','Research grant: Rs 5 crore from ICMR','3,000+ cancer cases treated','Established Pediatric Cancer Wing','Author: 80+ oncology publications'],
+        availability: [{day:'Mon',available:true,time:'9-1pm'},{day:'Tue',available:true,time:'9-1pm'},{day:'Wed',available:false,time:'Research'},{day:'Thu',available:true,time:'2-6pm'},{day:'Fri',available:true,time:'9-1pm'},{day:'Sat',available:false,time:'Off'},{day:'Sun',available:false,time:'Off'}],
+        reviews: [{name:'Kavya Reddy',rating:5,date:'Apr 2024',text:'Dr. Sharma is an angel. Her treatment plan put me in remission.'},{name:'Pradeep Nair',rating:5,date:'Mar 2024',text:'Outstanding oncologist. Clear communication and excellent bedside manner.'}]
+      },
+      {
+        id: 5,
+        name: 'Dr. Rohit Verma',
+        specialty: 'Pediatrics & Neonatology',
+        experience: '16 Years',
+        rating: 4.9,
+        reviews: 980,
+        languages: ['English', 'Hindi', 'Marathi'],
+        img: 'https://images.unsplash.com/photo-1622902046580-2b47f47f5471?w=400&h=300&fit=crop&q=80',
+        available: true,
+        dataSpecialty: 'pediatric',
+        bio: 'Dr. Rohit Verma is a beloved pediatrician known for his gentle approach with children and expertise in neonatal care. He manages the Level-3 NICU at MediVerse.',
+        achievements: ['Fellowship – Boston Children\'s Hospital','Best Pediatrician – Times 2022','Managed 1000+ NICU cases','Child-friendly Hospital Initiative Lead','Published: Neonatal Sepsis Guidelines','Volunteer: Rural Child Health Programs'],
+        availability: [{day:'Mon',available:true,time:'10-2pm'},{day:'Tue',available:true,time:'10-2pm'},{day:'Wed',available:true,time:'10-2pm'},{day:'Thu',available:false,time:'NICU'},{day:'Fri',available:true,time:'10-2pm'},{day:'Sat',available:true,time:'10-12'},{day:'Sun',available:false,time:'Off'}],
+        reviews: [{name:'Ananya Kapoor',rating:5,date:'May 2024',text:'Dr. Rohit is amazing with kids. My son actually looks forward to doctor visits!'},{name:'Suresh Pillai',rating:5,date:'Apr 2024',text:'Saved our premature baby. Forever indebted to Dr. Rohit and his NICU team.'}]
+      },
+      {
+        id: 6,
+        name: 'Dr. Neha Agarwal',
+        specialty: 'Dermatology & Cosmetology',
+        experience: '12 Years',
+        rating: 4.7,
+        reviews: 650,
+        languages: ['English', 'Hindi', 'Rajasthani'],
+        img: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&h=300&fit=crop&q=80',
+        available: true,
+        dataSpecialty: 'dermatology',
+        bio: 'Dr. Neha Agarwal is a leading dermatologist and cosmetologist specializing in skin cancer, laser treatments, and advanced aesthetic medicine.',
+        achievements: ['Fellowship – American Academy of Dermatology','Laser Surgery Expert – South Asia','2,000+ aesthetic procedures','Published: Psoriasis Treatment Protocols','International Speaker – EADV 2023','Winner: Best Dermatologist, Femina 2022'],
+        availability: [{day:'Mon',available:true,time:'11-3pm'},{day:'Tue',available:false,time:'Procedures'},{day:'Wed',available:true,time:'11-3pm'},{day:'Thu',available:true,time:'11-3pm'},{day:'Fri',available:false,time:'Procedures'},{day:'Sat',available:true,time:'10-1pm'},{day:'Sun',available:false,time:'Off'}],
+        reviews: [{name:'Shreya Gandhi',rating:5,date:'Mar 2024',text:'Transformed my skin. Dr. Neha\'s laser treatment exceeded all expectations.'},{name:'Pooja Iyer',rating:4,date:'Feb 2024',text:'Excellent dermatologist. Very knowledgeable about skin conditions.'}]
+      },
+      {
+        id: 7,
+        name: 'Dr. Meera Pillai',
+        specialty: 'Obstetrics & Gynecology',
+        experience: '19 Years',
+        rating: 4.9,
+        reviews: 1340,
+        languages: ['English', 'Malayalam', 'Hindi'],
+        img: 'https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=400&h=300&fit=crop&q=80',
+        available: true,
+        dataSpecialty: 'gynecology',
+        bio: 'Dr. Meera Pillai is one of India\'s most trusted OB/GYN specialists with expertise in high-risk pregnancies, laparoscopic surgery, and reproductive medicine.',
+        achievements: ['MRCOG – Royal College UK','High-Risk Pregnancy Specialist','10,000+ deliveries conducted','Maternal Mortality Reduction Initiative','Best OB/GYN – HT Paridhan 2023','Published 60+ gynecology papers'],
+        availability: [{day:'Mon',available:true,time:'9-1pm'},{day:'Tue',available:true,time:'2-6pm'},{day:'Wed',available:false,time:'Delivery'},{day:'Thu',available:true,time:'9-1pm'},{day:'Fri',available:true,time:'2-6pm'},{day:'Sat',available:true,time:'9-12'},{day:'Sun',available:false,time:'Off'}],
+        reviews: [{name:'Nisha Thomas',rating:5,date:'May 2024',text:'Dr. Meera delivered my twins safely at 34 weeks. I owe her everything.'},{name:'Ritu Malhotra',rating:5,date:'Apr 2024',text:'Best gynecologist I\'ve ever visited. Makes you feel completely at ease.'}]
+      },
+      {
+        id: 8,
+        name: 'Dr. Karthik Rajan',
+        specialty: 'Gastroenterology',
+        experience: '14 Years',
+        rating: 4.7,
+        reviews: 520,
+        languages: ['English', 'Tamil', 'Telugu'],
+        img: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400&h=300&fit=crop&q=80',
+        available: false,
+        dataSpecialty: 'gastroenterology',
+        bio: 'Dr. Karthik Rajan is a leading gastroenterologist specializing in complex GI disorders, advanced endoscopy, and liver diseases including hepatitis and cirrhosis.',
+        achievements: ['Asian-Pacific Gastroenterology Fellow','Expert in ERCP and EUS','4,000+ endoscopy procedures','Hepatitis B Elimination Program Lead','Research: Non-Alcoholic Fatty Liver','Speaker: World Gastroenterology 2022'],
+        availability: [{day:'Mon',available:true,time:'9-1pm'},{day:'Tue',available:true,time:'9-1pm'},{day:'Wed',available:false,time:'Endoscopy'},{day:'Thu',available:true,time:'2-6pm'},{day:'Fri',available:false,time:'Endoscopy'},{day:'Sat',available:true,time:'9-12'},{day:'Sun',available:false,time:'Off'}],
+        reviews: [{name:'Ramana Subramanian',rating:5,date:'Mar 2024',text:'Diagnosed my rare liver condition after years of misdiagnosis. Life-changing.'},{name:'Geetha Krishnan',rating:4,date:'Jan 2024',text:'Very thorough and explained all findings clearly. Highly recommend.'}]
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('all-doctors-grid');
+      if (grid) {
+        grid.innerHTML = allDoctors.map((d, idx) => `
+          <div class="doctor-card animate-on-scroll animate-delay-${idx % 4}" data-specialty="${d.dataSpecialty}">
+            <div class="doctor-img-wrap">
+              <img src="${d.img}" alt="${d.name}" loading="lazy">
+              <div class="doctor-availability">
+                <span class="availability-dot ${d.available ? 'available' : 'busy'}"></span>
+                <span style="color:white;font-size:11px">${d.available ? 'Available Today' : 'Busy Today'}</span>
+              </div>
+            </div>
+            <div class="doctor-body">
+              <div class="doctor-name">${d.name}</div>
+              <div class="doctor-specialty">${d.specialty}</div>
+              <div class="doctor-meta">
+                <div class="doctor-meta-item"><i class="fa-solid fa-briefcase"></i> ${d.experience}</div>
+                <div class="doctor-meta-item"><i class="fa-solid fa-users"></i> ${d.reviews.toLocaleString()} reviews</div>
+              </div>
+              <div class="doctor-rating">
+                <span class="stars">${'★'.repeat(Math.floor(d.rating))}${'☆'.repeat(5 - Math.floor(d.rating))}</span>
+                <span class="rating-value">${d.rating}</span>
+                <span class="rating-count">(${d.reviews.toLocaleString()})</span>
+              </div>
+              <div class="doctor-languages">
+                ${d.languages.map(l => `<span class="lang-tag">${l}</span>`).join('')}
+              </div>
+              <div class="doctor-actions">
+                <a href="appointments.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-calendar-plus"></i> Book Now</a>
+                <button class="btn btn-outline-accent btn-sm" onclick="openDoctorModal(allDoctors[${idx}])"><i class="fa-solid fa-user"></i> Profile</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+        initScrollAnimations();
+        initDoctorFilter();
+      }
+    });
+  </script>
+</body>
+</html>

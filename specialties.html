@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MediVerse Medical Specialties — 50+ world-class medical specialties including Cardiology, Neurology, Oncology, Orthopedics, Pediatrics, and more.">
+  <title>Medical Specialties — MediVerse Hospital</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div id="scroll-progress"></div>
+
+  <div class="emergency-ticker">
+    <div class="ticker-label"><i class="fa-solid fa-triangle-exclamation"></i> EMERGENCY</div>
+    <div class="ticker-track">
+      <div class="ticker-inner">
+        <span class="ticker-item"><i class="fa-solid fa-phone"></i> 24/7 Emergency: +91-1800-000-0000</span>
+        <span class="ticker-item"><i class="fa-solid fa-stethoscope"></i> 50+ Medical Specialties Under One Roof</span>
+        <span class="ticker-item"><i class="fa-solid fa-phone"></i> 24/7 Emergency: +91-1800-000-0000</span>
+        <span class="ticker-item"><i class="fa-solid fa-stethoscope"></i> 50+ Medical Specialties Under One Roof</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar" role="navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">🏥</div>
+        <div class="logo-text"><span class="logo-name">MediVerse</span><span class="logo-tagline">Hospital & Research</span></div>
+      </a>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html" class="nav-link" id="nav-home">Home</a></li>
+        <li><a href="specialties.html" class="nav-link active" id="nav-specialties">Specialties</a></li>
+        <li><a href="doctors.html" class="nav-link" id="nav-doctors">Doctors</a></li>
+        <li><a href="services.html" class="nav-link" id="nav-services">Services</a></li>
+        <li><a href="ai-health.html" class="nav-link" id="nav-ai">AI Health</a></li>
+        <li><a href="appointments.html" class="nav-link" id="nav-appointments">Appointments</a></li>
+        <li><a href="patient-portal.html" class="nav-link" id="nav-portal">Patient Portal</a></li>
+        <li><a href="blog.html" class="nav-link" id="nav-blog">Blog</a></li>
+        <li><a href="contact.html" class="nav-link" id="nav-contact">Contact</a></li>
+        <li><a href="appointments.html" class="nav-link nav-cta" id="nav-book">Book Now</a></li>
+      </ul>
+      <div class="nav-controls">
+        <div class="font-size-controls">
+          <button class="font-btn" data-size="A">A</button>
+          <button class="font-btn active" data-size="A+">A+</button>
+          <button class="font-btn" data-size="A++">A++</button>
+        </div>
+        
+        <button class="nav-btn" id="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+      </div>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-hero-mesh"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">›</span><span>Specialties</span></div>
+      <h1 class="page-hero-title">50+ Medical <span style="background:var(--gradient-accent);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Specialties</span></h1>
+      <p class="page-hero-desc">World-class care across every medical discipline — from routine checkups to the most complex procedures.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner">
+      <div class="specialties-grid" id="full-specialties-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE ANATOMY MAPPER -->
+  <section class="section" style="background:var(--bg-primary);">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-badge animate-on-scroll"><i class="fa-solid fa-child-reaching"></i> Interactive Guide</div>
+        <h2 class="section-title animate-on-scroll animate-delay-1">Symptom <span class="text-accent">Body Mapper</span></h2>
+        <p class="section-desc animate-on-scroll animate-delay-2">Click on the affected body area to find the right medical specialty and doctors for your symptoms.</p>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center;justify-content:center" class="animate-on-scroll animate-delay-2">
+        
+        <!-- SVG Anatomy -->
+        <div class="anatomy-container" style="position:relative;width:300px;height:500px;">
+          <!-- Custom SVG Silhouette with interactive paths -->
+          <svg viewBox="0 0 200 400" width="100%" height="100%" style="filter:drop-shadow(0 10px 20px rgba(0,0,0,0.05))">
+            <!-- Background base -->
+            <path d="M100 20 C120 20, 125 40, 100 60 C75 40, 80 20, 100 20 Z" fill="var(--border-light)" />
+            <path d="M100 60 C140 70, 160 100, 160 180 C160 250, 130 250, 100 260 C70 250, 40 250, 40 180 C40 100, 60 70, 100 60 Z" fill="var(--border-light)" />
+            <path d="M70 250 L80 380 L100 380 L100 250 Z" fill="var(--border-light)" />
+            <path d="M130 250 L120 380 L100 380 L100 250 Z" fill="var(--border-light)" />
+            <path d="M40 100 L15 220 L30 220 L50 120 Z" fill="var(--border-light)" />
+            <path d="M160 100 L185 220 L170 220 L150 120 Z" fill="var(--border-light)" />
+
+            <!-- Interactive Zones -->
+            <!-- Head -->
+            <path class="anatomy-part" data-part="head" d="M85 20 C115 15, 120 45, 100 60 C80 45, 75 25, 85 20 Z" fill="rgba(0,212,200,0.3)" stroke="var(--accent)" stroke-width="2" style="cursor:pointer;transition:all 0.3s" onmouseover="this.style.fill='rgba(0,212,200,0.7)'" onmouseout="this.style.fill='rgba(0,212,200,0.3)'" onclick="selectAnatomy('head')"/>
+            
+            <!-- Chest / Heart -->
+            <path class="anatomy-part" data-part="chest" d="M75 75 C100 65, 125 75, 135 120 C100 135, 80 120, 75 75 Z" fill="rgba(231,76,60,0.3)" stroke="#e74c3c" stroke-width="2" style="cursor:pointer;transition:all 0.3s" onmouseover="this.style.fill='rgba(231,76,60,0.7)'" onmouseout="this.style.fill='rgba(231,76,60,0.3)'" onclick="selectAnatomy('chest')"/>
+            
+            <!-- Stomach / Abdomen -->
+            <path class="anatomy-part" data-part="abdomen" d="M75 130 C100 145, 125 130, 135 180 C100 200, 70 190, 75 130 Z" fill="rgba(243,156,18,0.3)" stroke="#f39c12" stroke-width="2" style="cursor:pointer;transition:all 0.3s" onmouseover="this.style.fill='rgba(243,156,18,0.7)'" onmouseout="this.style.fill='rgba(243,156,18,0.3)'" onclick="selectAnatomy('abdomen')"/>
+            
+            <!-- Joints / Bones (Knees/Legs abstract) -->
+            <path class="anatomy-part" data-part="joints" d="M60 250 L80 320 L100 320 L100 250 Z M140 250 L120 320 L100 320 L100 250 Z" fill="rgba(155,89,182,0.3)" stroke="#9b59b6" stroke-width="2" style="cursor:pointer;transition:all 0.3s" onmouseover="this.style.fill='rgba(155,89,182,0.7)'" onmouseout="this.style.fill='rgba(155,89,182,0.3)'" onclick="selectAnatomy('joints')"/>
+          </svg>
+        </div>
+
+        <!-- Info Panel -->
+        <div id="anatomy-info" style="min-width:300px;max-width:400px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius-xl);padding:32px;box-shadow:var(--shadow-soft);">
+          <div style="font-size:48px;margin-bottom:16px;color:var(--text-muted)"><i class="fa-solid fa-hand-pointer"></i></div>
+          <h3 style="font-family:var(--font-heading);font-size:24px;color:var(--text-dark);margin-bottom:12px">Select a Body Area</h3>
+          <p style="color:var(--text-muted);font-size:15px;line-height:1.6">Hover and click over the interactive body model on the left to see common symptoms and suggested specialties.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BED AVAILABILITY & PHARMACY & BLOOD BANK -->
+  <section class="section" style="background:var(--bg-card);border-top:1px solid var(--border-light)">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-badge animate-on-scroll"><i class="fa-solid fa-hospital"></i> Hospital Status</div>
+        <h2 class="section-title animate-on-scroll animate-delay-1">Real-Time <span class="text-accent">Hospital Status</span></h2>
+      </div>
+
+      <div class="tabs-nav animate-on-scroll">
+        <button class="tab-link active" data-tab="beds">🛏️ Bed Availability</button>
+        <button class="tab-link" data-tab="pharmacy">💊 Pharmacy</button>
+        <button class="tab-link" data-tab="blood">🩸 Blood Bank</button>
+      </div>
+
+      <!-- Bed Availability -->
+      <div class="tab-content active" id="tab-beds">
+        <div class="status-grid animate-on-scroll">
+          <div class="bed-card available">
+            <div class="bed-ward">General Ward</div>
+            <div class="bed-count">48</div>
+            <div class="bed-total">of 200 beds</div>
+          </div>
+          <div class="bed-card occupied">
+            <div class="bed-ward">ICU</div>
+            <div class="bed-count">12</div>
+            <div class="bed-total">of 60 beds</div>
+          </div>
+          <div class="bed-card reserved">
+            <div class="bed-ward">Surgical ICU</div>
+            <div class="bed-count">6</div>
+            <div class="bed-total">of 40 beds</div>
+          </div>
+          <div class="bed-card available">
+            <div class="bed-ward">Pediatric</div>
+            <div class="bed-count">22</div>
+            <div class="bed-total">of 80 beds</div>
+          </div>
+          <div class="bed-card available">
+            <div class="bed-ward">Maternity</div>
+            <div class="bed-count">15</div>
+            <div class="bed-total">of 60 beds</div>
+          </div>
+          <div class="bed-card occupied">
+            <div class="bed-ward">Cardiac ICU</div>
+            <div class="bed-count">4</div>
+            <div class="bed-total">of 30 beds</div>
+          </div>
+          <div class="bed-card available">
+            <div class="bed-ward">Oncology</div>
+            <div class="bed-count">18</div>
+            <div class="bed-total">of 50 beds</div>
+          </div>
+          <div class="bed-card reserved">
+            <div class="bed-ward">Neurology</div>
+            <div class="bed-count">9</div>
+            <div class="bed-total">of 40 beds</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:24px;margin-top:24px;flex-wrap:wrap" class="animate-on-scroll">
+          <span style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-muted)"><span style="width:16px;height:16px;border-radius:4px;background:#2ecc71;display:inline-block"></span>Available</span>
+          <span style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-muted)"><span style="width:16px;height:16px;border-radius:4px;background:#e74c3c;display:inline-block"></span>Occupied/Critical</span>
+          <span style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-muted)"><span style="width:16px;height:16px;border-radius:4px;background:#f39c12;display:inline-block"></span>Reserved</span>
+        </div>
+      </div>
+
+      <!-- Pharmacy -->
+      <div class="tab-content" id="tab-pharmacy">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px" class="animate-on-scroll">
+          <div class="card">
+            <div style="font-size:32px;margin-bottom:16px">💊</div>
+            <h3 style="font-weight:700;color:var(--text-dark);margin-bottom:8px">In-House Pharmacy</h3>
+            <p style="font-size:14px;color:var(--text-muted);margin-bottom:16px">5000+ medicines, 24/7 availability. Accepts all major insurance cards.</p>
+            <div style="font-size:13px;color:var(--text-mid)"><i class="fa-solid fa-clock" style="color:var(--accent)"></i> Open 24/7</div>
+          </div>
+          <div class="card">
+            <div style="font-size:32px;margin-bottom:16px">🏠</div>
+            <h3 style="font-weight:700;color:var(--text-dark);margin-bottom:8px">Home Delivery</h3>
+            <p style="font-size:14px;color:var(--text-muted);margin-bottom:16px">Order medicines online. Delivered within 4 hours in Delhi NCR.</p>
+            <button class="btn btn-primary btn-sm" onclick="showToast('Order Placed','Medicine delivery system coming soon!','info')"><i class="fa-solid fa-truck"></i> Order Now</button>
+          </div>
+          <div class="card">
+            <div style="font-size:32px;margin-bottom:16px">📱</div>
+            <h3 style="font-weight:700;color:var(--text-dark);margin-bottom:8px">Digital Prescription</h3>
+            <p style="font-size:14px;color:var(--text-muted);margin-bottom:16px">Upload digital prescription from your patient portal to refill medicines.</p>
+            <a href="patient-portal.html" class="btn btn-outline-accent btn-sm"><i class="fa-solid fa-upload"></i> Upload Rx</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blood Bank -->
+      <div class="tab-content" id="tab-blood">
+        <div class="blood-grid animate-on-scroll">
+          <div class="blood-card ok"><div class="blood-type">A+</div><div class="blood-units">42 units</div></div>
+          <div class="blood-card low"><div class="blood-type">A-</div><div class="blood-units">8 units</div></div>
+          <div class="blood-card ok"><div class="blood-type">B+</div><div class="blood-units">35 units</div></div>
+          <div class="blood-card ok"><div class="blood-type">B-</div><div class="blood-units">12 units</div></div>
+          <div class="blood-card critical"><div class="blood-type">O+</div><div class="blood-units">3 units</div></div>
+          <div class="blood-card critical"><div class="blood-type">O-</div><div class="blood-units">1 unit</div></div>
+          <div class="blood-card ok"><div class="blood-type">AB+</div><div class="blood-units">28 units</div></div>
+          <div class="blood-card low"><div class="blood-type">AB-</div><div class="blood-units">6 units</div></div>
+        </div>
+        <div style="display:flex;gap:24px;margin-bottom:32px;flex-wrap:wrap" class="animate-on-scroll">
+          <span style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-muted)"><span style="color:#2ecc71">■</span> Adequate (20+ units)</span>
+          <span style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-muted)"><span style="color:#f39c12">■</span> Low (5–20 units)</span>
+          <span style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-muted)"><span style="color:#e74c3c">■</span> Critical (&lt;5 units)</span>
+        </div>
+        <div class="card animate-on-scroll animate-delay-1" style="background:linear-gradient(135deg,rgba(231,76,60,0.06),rgba(192,57,43,0.03));border-color:rgba(231,76,60,0.2);text-align:center;padding:36px">
+          <div style="font-size:48px;margin-bottom:16px">🩸</div>
+          <h3 style="font-family:var(--font-heading);font-size:22px;color:var(--text-dark);margin-bottom:8px">Save a Life — Donate Blood</h3>
+          <p style="color:var(--text-muted);font-size:14px;margin-bottom:20px">We urgently need O+ and O- blood donations. Walk-ins welcome daily 8 AM – 6 PM.</p>
+          <button class="btn btn-danger btn-lg" onclick="showToast('Donation Registered','Thank you! A coordinator will contact you within 2 hours.','success')">
+            <i class="fa-solid fa-droplet"></i> Register to Donate
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-badge animate-on-scroll"><i class="fa-solid fa-question-circle"></i> FAQs</div>
+        <h2 class="section-title animate-on-scroll animate-delay-1">Frequently Asked <span class="text-accent">Questions</span></h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item animate-on-scroll">
+          <div class="faq-question">How do I book an appointment at MediVerse?<span class="faq-icon"><i class="fa-solid fa-plus"></i></span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">You can book an appointment online through our <a href="appointments.html" style="color:var(--accent)">Appointments page</a>, call us at +91-1800-000-0000 (24/7), or visit our reception desk. Online booking is the fastest way, and you'll receive a QR code confirmation instantly.</div></div>
+        </div>
+        <div class="faq-item animate-on-scroll animate-delay-1">
+          <div class="faq-question">What insurance plans does MediVerse accept?<span class="faq-icon"><i class="fa-solid fa-plus"></i></span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">We accept all major health insurance plans including Star Health, Niva Bupa, ICICI Lombard, HDFC ERGO, United India, Oriental Insurance, New India Assurance, and most corporate insurance policies. Please carry your insurance card and policy document when visiting.</div></div>
+        </div>
+        <div class="faq-item animate-on-scroll animate-delay-2">
+          <div class="faq-question">What documents should I bring for my first visit?<span class="faq-icon"><i class="fa-solid fa-plus"></i></span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">Please bring: Government-issued ID (Aadhaar/Passport/PAN), previous medical records, test reports, X-rays, prescription history, insurance card (if applicable), and your appointment QR code. First-time patients should arrive 15-20 minutes early for registration.</div></div>
+        </div>
+        <div class="faq-item animate-on-scroll animate-delay-3">
+          <div class="faq-question">Does MediVerse offer online consultations?<span class="faq-icon"><i class="fa-solid fa-plus"></i></span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">Yes! We offer video consultations with most of our specialists through our patient portal. Simply book an "Online Consultation" when scheduling your appointment, and you'll receive a secure video link 15 minutes before your scheduled time.</div></div>
+        </div>
+        <div class="faq-item animate-on-scroll animate-delay-4">
+          <div class="faq-question">How do I access my lab reports and medical records?<span class="faq-icon"><i class="fa-solid fa-plus"></i></span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">All your medical records, lab reports, and prescriptions are securely available through the <a href="patient-portal.html" style="color:var(--accent)">Patient Portal</a>. Create a free account or log in to access them anytime. Reports are typically uploaded within 24-48 hours of completion.</div></div>
+        </div>
+        <div class="faq-item animate-on-scroll animate-delay-5">
+          <div class="faq-question">What is the OPD timing at MediVerse?<span class="faq-icon"><i class="fa-solid fa-plus"></i></span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">OPD timing is Monday–Saturday: 8:00 AM – 8:00 PM. Emergency department operates 24/7 including Sundays and holidays. For specific specialist availability, please check the Doctors page or call our helpline.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEDICAL GLOSSARY -->
+  <section class="section" style="background:var(--bg-card);border-top:1px solid var(--border-light)">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-badge animate-on-scroll"><i class="fa-solid fa-book-medical"></i> Reference</div>
+        <h2 class="section-title animate-on-scroll animate-delay-1">Medical <span class="text-accent">Glossary</span></h2>
+        <p class="section-desc animate-on-scroll animate-delay-2">Common medical terms explained in simple language.</p>
+      </div>
+      <div class="glossary-alpha animate-on-scroll" role="group" aria-label="Alphabetical filter">
+        <button class="alpha-btn active" data-letter="all">All</button>
+        <button class="alpha-btn" data-letter="A">A</button>
+        <button class="alpha-btn" data-letter="B">B</button>
+        <button class="alpha-btn" data-letter="C">C</button>
+        <button class="alpha-btn" data-letter="D">D</button>
+        <button class="alpha-btn" data-letter="E">E</button>
+        <button class="alpha-btn" data-letter="H">H</button>
+        <button class="alpha-btn" data-letter="I">I</button>
+        <button class="alpha-btn" data-letter="M">M</button>
+        <button class="alpha-btn" data-letter="N">N</button>
+        <button class="alpha-btn" data-letter="O">O</button>
+        <button class="alpha-btn" data-letter="P">P</button>
+        <button class="alpha-btn" data-letter="R">R</button>
+        <button class="alpha-btn" data-letter="S">S</button>
+        <button class="alpha-btn" data-letter="T">T</button>
+      </div>
+      <div class="glossary-grid">
+        <div class="glossary-item animate-on-scroll"><div class="glossary-term">Angiography</div><div class="glossary-def">A medical imaging technique to visualize blood vessels and organs using X-rays with radio-opaque contrast material.</div></div>
+        <div class="glossary-item animate-on-scroll animate-delay-1"><div class="glossary-term">Arrhythmia</div><div class="glossary-def">An irregular heartbeat — too fast, too slow, or erratic — that can affect the heart's pumping ability.</div></div>
+        <div class="glossary-item animate-on-scroll animate-delay-2"><div class="glossary-term">Biopsy</div><div class="glossary-def">A procedure where a small sample of tissue is removed from the body for laboratory examination, often to detect cancer.</div></div>
+        <div class="glossary-item animate-on-scroll animate-delay-3"><div class="glossary-term">Cardiomyopathy</div><div class="glossary-def">A disease of the heart muscle that makes it harder for the heart to pump blood throughout the body.</div></div>
+        <div class="glossary-item animate-on-scroll"><div class="glossary-term">CT Scan</div><div class="glossary-def">Computed Tomography — a diagnostic imaging procedure that uses X-ray images from multiple angles to create detailed cross-sections.</div></div>
+        <div class="glossary-item animate-on-scroll animate-delay-1"><div class="glossary-term">Diabetes Mellitus</div><div class="glossary-def">A chronic condition where the body cannot properly process blood sugar (glucose), due to insufficient insulin production or action.</div></div>
+        <div class="glossary-item animate-on-scroll animate-delay-2"><div class="glossary-term">Echocardiogram</div><div class="glossary-def">An ultrasound scan of the heart that visualizes the structure and function of the heart, valves, and blood flow.</div></div>
+        <div class="glossary-item animate-on-scroll animate-delay-3"><div class="glossary-term">Hypertension</div><div class="glossary-def">High blood pressure — a chronic condition where blood exerts too much force against the walls of the arteries.</div></div>
+        <div class="glossary-item animate-on-scroll"><div class="glossary-term">Intravenous (IV)</div><div class="glossary-def">Administration of fluids, medications, or nutrients directly into a vein via a small tube (catheter) for rapid effect.</div></div>
+        <div class="glossary-item animate-on-scroll animate-delay-1"><div class="glossary-term">MRI</div><div class="glossary-def">Magnetic Resonance Imaging — uses powerful magnets and radio waves to produce detailed images of organs and tissues.</div></div>
+        <div class="glossary-item animate-on-scroll animate-delay-2"><div class="glossary-term">Oncology</div><div class="glossary-def">The branch of medicine concerned with the prevention, diagnosis, and treatment of cancer.</div></div>
+        <div class="glossary-item animate-on-scroll animate-delay-3"><div class="glossary-term">Prognosis</div><div class="glossary-def">A medical opinion about the likely course and outcome of a disease, based on current knowledge and patient condition.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:16px;display:inline-flex">
+          <div class="logo-icon">🏥</div>
+          <div class="logo-text"><span class="logo-name">MediVerse</span><span class="logo-tagline">Hospital & Research</span></div>
+        </a>
+        <p class="footer-desc">World-class multispecialty healthcare institution.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="doctors.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Find a Doctor</a>
+          <a href="appointments.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Book Appointment</a>
+          <a href="patient-portal.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Patient Portal</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <a href="tel:+911800000000" class="footer-link"><i class="fa-solid fa-phone"></i> +91-1800-000-0000</a>
+          <a href="mailto:info@mediverse.in" class="footer-link"><i class="fa-solid fa-envelope"></i> info@mediverse.in</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 MediVerse Hospital. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="fab-container">
+    <button id="whatsapp-btn" class="fab-btn fab-whatsapp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+    <button id="chat-fab" class="fab-btn fab-chat" aria-label="AI Chat"><i class="fa-solid fa-robot"></i></button>
+  </div>
+  <div class="chat-widget" id="chat-widget">
+    <div class="widget-header">
+      <div class="widget-avatar"><i class="fa-solid fa-robot"></i></div>
+      <div><div class="widget-title">MedBot AI</div><div class="widget-subtitle">Ask me anything</div></div>
+      <button class="widget-close" id="widget-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="widget-messages" id="widget-messages" role="log" aria-live="polite"></div>
+    <div class="widget-input-area">
+      <input type="text" class="widget-input" id="widget-input" placeholder="Type a message..." aria-label="Chat message">
+      <button class="widget-send" id="widget-send" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <div id="doctor-modal" class="modal-overlay"></div>
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+  <script>
+    const specialtiesData = [
+      {icon:'❤️',name:'Cardiology',count:'42 Doctors',desc:'Heart diseases, interventional cardiology, electrophysiology'},
+      {icon:'🧠',name:'Neurology',count:'28 Doctors',desc:'Brain disorders, stroke, epilepsy, Parkinson\'s disease'},
+      {icon:'🦴',name:'Orthopedics',count:'35 Doctors',desc:'Joint replacement, sports injuries, spine surgery'},
+      {icon:'🎗️',name:'Oncology',count:'22 Doctors',desc:'Cancer diagnosis, chemotherapy, radiation therapy'},
+      {icon:'👶',name:'Pediatrics',count:'19 Doctors',desc:'Child health, neonatology, pediatric surgery'},
+      {icon:'🩺',name:'Dermatology',count:'16 Doctors',desc:'Skin disorders, laser treatments, cosmetology'},
+      {icon:'♀️',name:'Gynecology',count:'24 Doctors',desc:'Women\'s health, obstetrics, reproductive medicine'},
+      {icon:'🫁',name:'Gastroenterology',count:'12 Doctors',desc:'Digestive disorders, liver disease, endoscopy'},
+      {icon:'👁️',name:'Ophthalmology',count:'14 Doctors',desc:'Eye disorders, LASIK, cataract surgery, retina care'},
+      {icon:'🫘',name:'Nephrology',count:'18 Doctors',desc:'Kidney disease, dialysis, transplant management'},
+      {icon:'🧪',name:'Endocrinology',count:'10 Doctors',desc:'Diabetes, thyroid, hormonal disorders, metabolic conditions'},
+      {icon:'🫀',name:'Pulmonology',count:'15 Doctors',desc:'Lung diseases, asthma, COPD, sleep disorders'},
+      {icon:'💉',name:'Rheumatology',count:'8 Doctors',desc:'Arthritis, autoimmune diseases, lupus, gout'},
+      {icon:'🧬',name:'Genetics',count:'6 Doctors',desc:'Genetic counseling, hereditary conditions, gene therapy'},
+      {icon:'🧠',name:'Psychiatry',count:'12 Doctors',desc:'Mental health, depression, anxiety, addiction medicine'},
+      {icon:'🦷',name:'Dental & Oral Surgery',count:'20 Doctors',desc:'Oral surgery, orthodontics, implants, cosmetic dentistry'},
+      {icon:'👂',name:'ENT',count:'14 Doctors',desc:'Ear, nose, throat disorders, cochlear implants, sinus surgery'},
+      {icon:'🩻',name:'Radiology',count:'18 Doctors',desc:'CT, MRI, PET scan, interventional radiology, mammography'},
+      {icon:'💊',name:'General Medicine',count:'30 Doctors',desc:'Primary care, internal medicine, preventive health'},
+      {icon:'🔬',name:'Pathology',count:'12 Doctors',desc:'Lab diagnostics, histopathology, cytology, molecular testing'},
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('full-specialties-grid');
+      if (grid) {
+        grid.innerHTML = specialtiesData.map((s, i) => `
+          <div class="specialty-card animate-on-scroll animate-delay-${i % 5}" onclick="window.location.href='doctors.html'" role="button" tabindex="0" aria-label="${s.name}">
+            <div class="specialty-icon">${s.icon}</div>
+            <div class="specialty-name">${s.name}</div>
+            <div class="specialty-count">${s.count}</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:6px;line-height:1.4">${s.desc}</div>
+          </div>
+        `).join('');
+        initScrollAnimations();
+      }
+      initPharmacy();
+      initGlossary();
+    });
+
+    function selectAnatomy(part) {
+      const info = document.getElementById('anatomy-info');
+      
+      const data = {
+        'head': {
+          icon: '🧠', color: 'var(--accent)', title: 'Head & Brain',
+          symptoms: 'Headaches, dizziness, memory loss, seizures, vision changes.',
+          specialties: ['Neurology', 'Psychiatry', 'Ophthalmology']
+        },
+        'chest': {
+          icon: '🫀', color: '#e74c3c', title: 'Chest & Heart',
+          symptoms: 'Chest pain, shortness of breath, palpitations, chronic cough.',
+          specialties: ['Cardiology', 'Pulmonology']
+        },
+        'abdomen': {
+          icon: '🫁', color: '#f39c12', title: 'Abdomen & Digestive System',
+          symptoms: 'Stomach pain, acidity, nausea, unexplained weight loss, liver issues.',
+          specialties: ['Gastroenterology', 'Nephrology', 'Gynecology']
+        },
+        'joints': {
+          icon: '🦴', color: '#9b59b6', title: 'Bones & Joints',
+          symptoms: 'Joint pain, stiffness, fractures, severe back or knee pain.',
+          specialties: ['Orthopedics', 'Rheumatology', 'Physiotherapy']
+        }
+      };
+      
+      const d = data[part];
+      if (!d) return;
+      
+      info.style.animation = 'none';
+      info.offsetHeight; // trigger reflow
+      info.innerHTML = `
+        <div style="font-size:48px;margin-bottom:16px">${d.icon}</div>
+        <h3 style="font-family:var(--font-heading);font-size:24px;color:${d.color};margin-bottom:8px">${d.title}</h3>
+        <div style="margin-bottom:20px">
+          <strong style="color:var(--text-dark);font-size:14px">Common Symptoms:</strong>
+          <p style="color:var(--text-muted);font-size:14px;margin-top:4px">${d.symptoms}</p>
+        </div>
+        <div style="margin-bottom:24px">
+          <strong style="color:var(--text-dark);font-size:14px">Suggested Specialties:</strong>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+            ${d.specialties.map(s => `<span class="badge" style="background:rgba(0,212,200,0.1);color:var(--primary);padding:4px 12px;border-radius:12px;font-size:13px;font-weight:600">${s}</span>`).join('')}
+          </div>
+        </div>
+        <a href="appointments.html" class="btn btn-primary w-full" style="justify-content:center"><i class="fa-solid fa-calendar-plus"></i> Book Consultation</a>
+      `;
+      info.style.animation = 'fadeInUp 0.4s ease forwards';
+    }
+  </script>
+</body>
+</html>

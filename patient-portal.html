@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MediVerse Patient Portal — Access your appointments, medical reports, prescriptions, and health dashboard securely.">
+  <title>Patient Portal — MediVerse Hospital</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .auth-container { max-width:480px; margin:0 auto; }
+    .auth-tabs { display:flex; background:var(--bg-primary); padding:4px; border-radius:var(--radius-full); margin-bottom:32px; border:1px solid var(--border-light); }
+    .auth-tab { flex:1; padding:12px; border-radius:var(--radius-full); font-size:14px; font-weight:600; color:var(--text-muted); cursor:pointer; border:none; background:none; transition:all var(--transition-fast); font-family:var(--font-body); }
+    .auth-tab.active { background:var(--gradient-accent); color:var(--primary); box-shadow:0 2px 12px var(--accent-glow); }
+    .auth-form { display:none; } .auth-form.active { display:block; animation:fadeInUp 0.4s ease; }
+    .report-card { background:var(--bg-card); border:1px solid var(--border-light); border-radius:var(--radius-md); padding:16px 20px; display:flex; align-items:center; gap:16px; margin-bottom:12px; transition:all var(--transition-fast); }
+    .report-card:hover { box-shadow:var(--shadow-soft); border-color:rgba(0,212,200,0.3); }
+    .report-icon { width:44px; height:44px; border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+
+  <div class="emergency-ticker">
+    <div class="ticker-label"><i class="fa-solid fa-triangle-exclamation"></i> EMERGENCY</div>
+    <div class="ticker-track">
+      <div class="ticker-inner">
+        <span class="ticker-item"><i class="fa-solid fa-phone"></i> 24/7 Emergency: +91-1800-000-0000</span>
+        <span class="ticker-item"><i class="fa-solid fa-lock"></i> Patient Portal — Secure & Encrypted</span>
+        <span class="ticker-item"><i class="fa-solid fa-phone"></i> 24/7 Emergency: +91-1800-000-0000</span>
+        <span class="ticker-item"><i class="fa-solid fa-lock"></i> Patient Portal — Secure & Encrypted</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar" role="navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">🏥</div>
+        <div class="logo-text"><span class="logo-name">MediVerse</span><span class="logo-tagline">Hospital & Research</span></div>
+      </a>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html" class="nav-link" id="nav-home">Home</a></li>
+        <li><a href="specialties.html" class="nav-link" id="nav-specialties">Specialties</a></li>
+        <li><a href="doctors.html" class="nav-link" id="nav-doctors">Doctors</a></li>
+        <li><a href="services.html" class="nav-link" id="nav-services">Services</a></li>
+        <li><a href="ai-health.html" class="nav-link" id="nav-ai">AI Health</a></li>
+        <li><a href="appointments.html" class="nav-link" id="nav-appointments">Appointments</a></li>
+        <li><a href="patient-portal.html" class="nav-link active" id="nav-portal">Patient Portal</a></li>
+        <li><a href="blog.html" class="nav-link" id="nav-blog">Blog</a></li>
+        <li><a href="contact.html" class="nav-link" id="nav-contact">Contact</a></li>
+        <li><a href="appointments.html" class="nav-link nav-cta" id="nav-book">Book Now</a></li>
+      </ul>
+      <div class="nav-controls">
+        <div class="font-size-controls">
+          <button class="font-btn" data-size="A">A</button>
+          <button class="font-btn active" data-size="A+">A+</button>
+          <button class="font-btn" data-size="A++">A++</button>
+        </div>
+        
+        <button class="nav-btn" id="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+      </div>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-hero-mesh"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>Patient Portal</span>
+      </div>
+      <h1 class="page-hero-title">Patient <span style="background:var(--gradient-accent);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Portal</span></h1>
+      <p class="page-hero-desc">Access your health records, appointments, prescriptions, and personalized health dashboard — all in one secure place.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner">
+
+      <!-- AUTH SECTION -->
+      <div id="portal-auth" class="auth-container animate-on-scroll">
+        <div class="card" style="padding:40px">
+          <div style="text-align:center;margin-bottom:28px">
+            <div style="font-size:56px;margin-bottom:12px">🏥</div>
+            <h2 style="font-family:var(--font-heading);font-size:24px;color:var(--text-dark);margin-bottom:4px">Welcome to MediVerse</h2>
+            <p style="color:var(--text-muted);font-size:14px">Secure patient portal access</p>
+          </div>
+
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="login-tab">Sign In</button>
+            <button class="auth-tab" id="register-tab">Create Account</button>
+          </div>
+
+          <!-- LOGIN FORM -->
+          <form class="auth-form active" id="portal-login-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="login-email">Email Address <span style="color:#e74c3c">*</span></label>
+              <div style="position:relative">
+                <i class="fa-solid fa-envelope" style="position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--text-muted)"></i>
+                <input type="email" class="form-input" id="login-email" placeholder="your@email.com" style="padding-left:44px" autocomplete="email" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="login-password">Password <span style="color:#e74c3c">*</span></label>
+              <div style="position:relative">
+                <i class="fa-solid fa-lock" style="position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--text-muted)"></i>
+                <input type="password" class="form-input" id="login-password" placeholder="Enter your password" style="padding-left:44px" autocomplete="current-password" required>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+              <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-mid);cursor:pointer">
+                <input type="checkbox" style="accent-color:var(--accent)"> Remember me
+              </label>
+              <a href="#" style="color:var(--accent);font-size:14px">Forgot password?</a>
+            </div>
+            <button type="submit" class="btn btn-primary w-full" style="justify-content:center">
+              <i class="fa-solid fa-right-to-bracket"></i> Sign In Securely
+            </button>
+            <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-muted)">Demo: Use any email + password</p>
+          </form>
+
+          <!-- REGISTER FORM -->
+          <form class="auth-form" id="portal-register-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="reg-name">Full Name <span style="color:#e74c3c">*</span></label>
+                <input type="text" class="form-input" id="reg-name" placeholder="Your full name" autocomplete="name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-dob">Date of Birth</label>
+                <input type="date" class="form-input" id="reg-dob">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-email">Email Address <span style="color:#e74c3c">*</span></label>
+              <input type="email" class="form-input" id="reg-email" placeholder="your@email.com" autocomplete="email" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-phone">Phone Number</label>
+              <input type="tel" class="form-input" id="reg-phone" placeholder="+91 XXXXX XXXXX" autocomplete="tel">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-password">Create Password <span style="color:#e74c3c">*</span></label>
+              <input type="password" class="form-input" id="reg-password" placeholder="Min 8 characters" autocomplete="new-password" required>
+            </div>
+            <div style="margin-bottom:20px;font-size:13px;color:var(--text-muted);padding:12px;background:rgba(0,212,200,0.06);border-radius:var(--radius-md);border:1px solid rgba(0,212,200,0.2)">
+              <i class="fa-solid fa-shield-halved" style="color:var(--accent)"></i> Your data is encrypted and HIPAA-compliant.
+            </div>
+            <button type="submit" class="btn btn-primary w-full" style="justify-content:center">
+              <i class="fa-solid fa-user-plus"></i> Create My Account
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div id="portal-dashboard" style="display:none">
+        <div class="portal-layout">
+          <!-- Sidebar -->
+          <aside class="portal-sidebar" aria-label="Patient portal navigation">
+            <div class="portal-user-info">
+              <div class="portal-avatar" id="portal-avatar">P</div>
+              <div class="portal-user-name" id="portal-user-name">Patient Name</div>
+              <div class="portal-user-id" id="portal-user-id">PAT000000</div>
+            </div>
+            <nav>
+              <button class="portal-nav-item active" data-tab="overview"><i class="fa-solid fa-gauge"></i> Overview</button>
+              <button class="portal-nav-item" data-tab="appointments"><i class="fa-solid fa-calendar-check"></i> Appointments</button>
+              <button class="portal-nav-item" data-tab="reports"><i class="fa-solid fa-file-medical"></i> Reports</button>
+              <button class="portal-nav-item" data-tab="prescriptions"><i class="fa-solid fa-prescription"></i> Prescriptions</button>
+              <button class="portal-nav-item" data-tab="health-stats"><i class="fa-solid fa-heart-pulse"></i> Health Stats</button>
+              <button class="portal-nav-item" data-tab="profile"><i class="fa-solid fa-user"></i> My Profile</button>
+            </nav>
+            <div style="margin-top:24px;padding-top:24px;border-top:1px solid var(--border-light)">
+              <button class="portal-nav-item" id="portal-logout" style="color:#e74c3c">
+                <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+              </button>
+            </div>
+          </aside>
+
+          <!-- Main Content -->
+          <main>
+            <!-- OVERVIEW -->
+            <div class="portal-content active" id="portal-overview">
+              <div class="portal-section-title">Health Overview</div>
+
+              <!-- Health Stats Cards -->
+              <div class="health-stats-grid">
+                <div class="health-stat-card animate-on-scroll">
+                  <div class="health-stat-icon">❤️</div>
+                  <div class="health-stat-value" style="color:#e74c3c">72</div>
+                  <div class="health-stat-label">BPM (Heart Rate)</div>
+                  <div style="font-size:12px;color:#2ecc71;margin-top:4px">Normal</div>
+                </div>
+                <div class="health-stat-card animate-on-scroll animate-delay-1">
+                  <div class="health-stat-icon">🩸</div>
+                  <div class="health-stat-value" style="color:#3498db">118/76</div>
+                  <div class="health-stat-label">Blood Pressure</div>
+                  <div style="font-size:12px;color:#2ecc71;margin-top:4px">Normal</div>
+                </div>
+                <div class="health-stat-card animate-on-scroll animate-delay-2">
+                  <div class="health-stat-icon">🩺</div>
+                  <div class="health-stat-value" style="color:#f39c12">98</div>
+                  <div class="health-stat-label">Blood Sugar (mg/dL)</div>
+                  <div style="font-size:12px;color:#2ecc71;margin-top:4px">Normal</div>
+                </div>
+                <div class="health-stat-card animate-on-scroll animate-delay-3">
+                  <div class="health-stat-icon">⚖️</div>
+                  <div class="health-stat-value" style="color:var(--accent)">22.4</div>
+                  <div class="health-stat-label">BMI</div>
+                  <div style="font-size:12px;color:#2ecc71;margin-top:4px">Healthy Weight</div>
+                </div>
+              </div>
+
+              <!-- Chart -->
+              <div class="chart-card animate-on-scroll" style="margin-bottom:28px">
+                <div class="chart-header">
+                  <div class="chart-title">Weekly Activity — Steps</div>
+                  <span style="font-size:13px;color:var(--text-muted)">Goal: 10,000/day</span>
+                </div>
+                <canvas id="health-chart" height="80" aria-label="Weekly steps chart"></canvas>
+              </div>
+
+              <!-- Quick Actions -->
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px" class="animate-on-scroll">
+                <a href="appointments.html" class="card" style="text-align:center;padding:24px;text-decoration:none;cursor:pointer">
+                  <div style="font-size:32px;margin-bottom:8px">📅</div>
+                  <div style="font-weight:600;color:var(--text-dark);font-size:14px">Book Appointment</div>
+                </a>
+                <div class="card" style="text-align:center;padding:24px;cursor:pointer" onclick="document.querySelector('[data-tab=reports]').click()">
+                  <div style="font-size:32px;margin-bottom:8px">📄</div>
+                  <div style="font-weight:600;color:var(--text-dark);font-size:14px">My Reports</div>
+                </div>
+                <a href="cost-estimator.html" class="card" style="text-align:center;padding:24px;text-decoration:none;cursor:pointer;background:rgba(0,212,200,0.06);border-color:rgba(0,212,200,0.3)">
+                  <div style="font-size:32px;margin-bottom:8px">💰</div>
+                  <div style="font-weight:600;color:var(--text-dark);font-size:14px">Cost Estimator</div>
+                </a>
+                <a href="ai-health.html" class="card" style="text-align:center;padding:24px;text-decoration:none;cursor:pointer">
+                  <div style="font-size:32px;margin-bottom:8px">🤖</div>
+                  <div style="font-weight:600;color:var(--text-dark);font-size:14px">AI Symptom Check</div>
+                </a>
+                <a href="tel:+911800000000" class="card" style="text-align:center;padding:24px;text-decoration:none;background:rgba(231,76,60,0.06);border-color:rgba(231,76,60,0.3)">
+                  <div style="font-size:32px;margin-bottom:8px">🚨</div>
+                  <div style="font-weight:600;color:#c0392b;font-size:14px">Emergency Call</div>
+                </a>
+              </div>
+            </div>
+
+            <!-- APPOINTMENTS -->
+            <div class="portal-content" id="portal-appointments">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+                <div class="portal-section-title" style="margin-bottom:0">My Appointments</div>
+                <a href="appointments.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Book New</a>
+              </div>
+              <div id="portal-appointments-list">
+                <div style="text-align:center;padding:48px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius-lg)">
+                  <div style="font-size:48px;margin-bottom:16px">📅</div>
+                  <p style="color:var(--text-muted)">No appointments yet. <a href="appointments.html" style="color:var(--accent)">Book one now →</a></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- REPORTS -->
+            <div class="portal-content" id="portal-reports">
+              <div class="portal-section-title">Medical Reports</div>
+              <div class="report-card">
+                <div class="report-icon" style="background:rgba(0,212,200,0.1)">🩸</div>
+                <div style="flex:1">
+                  <div style="font-weight:600;color:var(--text-dark)">Complete Blood Count (CBC)</div>
+                  <div style="font-size:13px;color:var(--text-muted)">March 15, 2024 · Dr. Anjali Sharma</div>
+                </div>
+                <span style="background:rgba(46,204,113,0.1);color:#27ae60;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:600">Normal</span>
+                <button class="btn btn-outline-accent btn-sm" onclick="showToast('Report Downloaded','CBC report has been downloaded.','success')"><i class="fa-solid fa-download"></i></button>
+              </div>
+              <div class="report-card">
+                <div class="report-icon" style="background:rgba(139,92,246,0.1)">🧠</div>
+                <div style="flex:1">
+                  <div style="font-weight:600;color:var(--text-dark)">MRI Brain Scan</div>
+                  <div style="font-size:13px;color:var(--text-muted)">February 20, 2024 · Dr. Priya Krishnamurthy</div>
+                </div>
+                <span style="background:rgba(46,204,113,0.1);color:#27ae60;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:600">Normal</span>
+                <button class="btn btn-outline-accent btn-sm" onclick="showToast('Report Downloaded','MRI report downloaded.','success')"><i class="fa-solid fa-download"></i></button>
+              </div>
+              <div class="report-card">
+                <div class="report-icon" style="background:rgba(245,158,11,0.1)">❤️</div>
+                <div style="flex:1">
+                  <div style="font-weight:600;color:var(--text-dark)">ECG / Echocardiogram</div>
+                  <div style="font-size:13px;color:var(--text-muted)">January 10, 2024 · Dr. Arjun Mehta</div>
+                </div>
+                <span style="background:rgba(243,156,18,0.1);color:#e67e22;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:600">Review</span>
+                <button class="btn btn-outline-accent btn-sm" onclick="showToast('Report Downloaded','ECG report downloaded.','success')"><i class="fa-solid fa-download"></i></button>
+              </div>
+              <div class="report-card">
+                <div class="report-icon" style="background:rgba(16,185,129,0.1)">🦴</div>
+                <div style="flex:1">
+                  <div style="font-weight:600;color:var(--text-dark)">X-Ray — Left Knee</div>
+                  <div style="font-size:13px;color:var(--text-muted)">December 5, 2023 · Dr. Sanjay Gupta</div>
+                </div>
+                <span style="background:rgba(46,204,113,0.1);color:#27ae60;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:600">Normal</span>
+                <button class="btn btn-outline-accent btn-sm" onclick="showToast('Report Downloaded','X-Ray downloaded.','success')"><i class="fa-solid fa-download"></i></button>
+              </div>
+            </div>
+
+            <!-- PRESCRIPTIONS -->
+            <div class="portal-content" id="portal-prescriptions">
+              <div class="portal-section-title">My Prescriptions</div>
+              <div style="display:grid;gap:16px">
+                <div class="card" style="border-left:4px solid var(--accent)">
+                  <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:16px;flex-wrap:wrap;gap:12px">
+                    <div>
+                      <div style="font-family:var(--font-heading);font-size:18px;font-weight:600;color:var(--text-dark)">Prescription #RX-2024-0315</div>
+                      <div style="font-size:13px;color:var(--text-muted)">Dr. Arjun Mehta · March 15, 2024</div>
+                    </div>
+                    <button class="btn btn-outline-accent btn-sm" onclick="showToast('Downloaded','Prescription downloaded.','success')"><i class="fa-solid fa-download"></i> Download</button>
+                  </div>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
+                    <div style="background:var(--bg-primary);padding:12px;border-radius:var(--radius-md);border:1px solid var(--border-light)">
+                      <div style="font-weight:600;color:var(--text-dark);font-size:14px">Amlodipine 5mg</div>
+                      <div style="font-size:12px;color:var(--text-muted)">1 tablet daily · 30 days</div>
+                    </div>
+                    <div style="background:var(--bg-primary);padding:12px;border-radius:var(--radius-md);border:1px solid var(--border-light)">
+                      <div style="font-weight:600;color:var(--text-dark);font-size:14px">Aspirin 75mg</div>
+                      <div style="font-size:12px;color:var(--text-muted)">1 tablet after food · 30 days</div>
+                    </div>
+                    <div style="background:var(--bg-primary);padding:12px;border-radius:var(--radius-md);border:1px solid var(--border-light)">
+                      <div style="font-weight:600;color:var(--text-dark);font-size:14px">Atorvastatin 20mg</div>
+                      <div style="font-size:12px;color:var(--text-muted)">1 tablet at night · 30 days</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- HEALTH STATS PORTAL -->
+            <div class="portal-content" id="portal-health-stats">
+              <div class="portal-section-title">Health Statistics</div>
+              <div class="health-stats-grid" style="margin-bottom:28px">
+                <div class="health-stat-card animate-on-scroll">
+                  <div class="health-stat-icon">❤️</div>
+                  <div class="health-stat-value" style="color:#e74c3c">72 <span style="font-size:16px">bpm</span></div>
+                  <div class="health-stat-label">Heart Rate</div>
+                </div>
+                <div class="health-stat-card animate-on-scroll animate-delay-1">
+                  <div class="health-stat-icon">🩸</div>
+                  <div class="health-stat-value" style="color:#3498db;font-size:24px">118/76</div>
+                  <div class="health-stat-label">Blood Pressure</div>
+                </div>
+                <div class="health-stat-card animate-on-scroll animate-delay-2">
+                  <div class="health-stat-icon">🌡️</div>
+                  <div class="health-stat-value" style="color:#e67e22">98.6°F</div>
+                  <div class="health-stat-label">Temperature</div>
+                </div>
+                <div class="health-stat-card animate-on-scroll animate-delay-3">
+                  <div class="health-stat-icon">🫁</div>
+                  <div class="health-stat-value" style="color:#2ecc71">99%</div>
+                  <div class="health-stat-label">SpO2</div>
+                </div>
+              </div>
+              <div class="chart-card">
+                <div class="chart-header"><div class="chart-title">Weekly Steps</div></div>
+                <canvas id="portal-steps-chart" height="100" aria-label="Weekly steps portal chart"></canvas>
+              </div>
+            </div>
+
+            <!-- PROFILE -->
+            <div class="portal-content" id="portal-profile">
+              <div class="portal-section-title">My Profile</div>
+              <div class="card">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+                  <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="profile-name" placeholder="Your name">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="profile-email" placeholder="your@email.com" readonly>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Phone</label>
+                    <input type="tel" class="form-input" placeholder="+91 XXXXX XXXXX">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Date of Birth</label>
+                    <input type="date" class="form-input">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Blood Group</label>
+                    <select class="form-select">
+                      <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                      <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Emergency Contact</label>
+                    <input type="tel" class="form-input" placeholder="Emergency phone">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Known Allergies</label>
+                  <input type="text" class="form-input" placeholder="E.g., Penicillin, Sulfonamides...">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Chronic Conditions</label>
+                  <textarea class="form-textarea" style="min-height:80px" placeholder="E.g., Hypertension, Diabetes..."></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="showToast('Profile Updated','Your profile has been saved successfully.','success')">
+                  <i class="fa-solid fa-save"></i> Save Profile
+                </button>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:16px;display:inline-flex">
+          <div class="logo-icon">🏥</div>
+          <div class="logo-text"><span class="logo-name">MediVerse</span><span class="logo-tagline">Hospital & Research</span></div>
+        </a>
+        <p class="footer-desc">Secure patient portal for managing your health journey.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="appointments.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Book Appointment</a>
+          <a href="doctors.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Find a Doctor</a>
+          <a href="ai-health.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> AI Health</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <a href="tel:+911800000000" class="footer-link"><i class="fa-solid fa-phone"></i> +91-1800-000-0000</a>
+          <a href="mailto:info@mediverse.in" class="footer-link"><i class="fa-solid fa-envelope"></i> info@mediverse.in</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 MediVerse Hospital. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="fab-container">
+    <button id="whatsapp-btn" class="fab-btn fab-whatsapp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+    <button id="chat-fab" class="fab-btn fab-chat" aria-label="AI Chat"><i class="fa-solid fa-robot"></i></button>
+  </div>
+  <div class="chat-widget" id="chat-widget">
+    <div class="widget-header">
+      <div class="widget-avatar"><i class="fa-solid fa-robot"></i></div>
+      <div><div class="widget-title">MedBot AI</div><div class="widget-subtitle">Ask me anything</div></div>
+      <button class="widget-close" id="widget-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="widget-messages" id="widget-messages" role="log" aria-live="polite"></div>
+    <div class="widget-input-area">
+      <input type="text" class="widget-input" id="widget-input" placeholder="Type a message..." aria-label="Chat message">
+      <button class="widget-send" id="widget-send" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <div id="doctor-modal" class="modal-overlay"></div>
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initPatientPortal();
+
+      // Auth tabs
+      document.getElementById('login-tab')?.addEventListener('click', () => {
+        document.getElementById('login-tab').classList.add('active');
+        document.getElementById('register-tab').classList.remove('active');
+        document.getElementById('portal-login-form').classList.add('active');
+        document.getElementById('portal-register-form').classList.remove('active');
+      });
+      document.getElementById('register-tab')?.addEventListener('click', () => {
+        document.getElementById('register-tab').classList.add('active');
+        document.getElementById('login-tab').classList.remove('active');
+        document.getElementById('portal-register-form').classList.add('active');
+        document.getElementById('portal-login-form').classList.remove('active');
+      });
+
+      // Portal nav
+      document.querySelectorAll('.portal-nav-item[data-tab]').forEach(item => {
+        item.addEventListener('click', () => {
+          document.querySelectorAll('.portal-nav-item').forEach(i => i.classList.remove('active'));
+          item.classList.add('active');
+          document.querySelectorAll('.portal-content').forEach(c => c.classList.remove('active'));
+          document.getElementById('portal-' + item.dataset.tab)?.classList.add('active');
+        });
+      });
+
+      // Charts
+      const ctx = document.getElementById('health-chart') || document.getElementById('portal-steps-chart');
+      if (ctx && typeof Chart !== 'undefined') {
+        new Chart(ctx, {
+          type:'bar',
+          data:{
+            labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+            datasets:[{label:'Steps',data:[7500,8200,6800,9100,7800,10200,5400],backgroundColor:'rgba(0,212,200,0.6)',borderRadius:8,borderSkipped:false}]
+          },
+          options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{grid:{color:'rgba(0,212,200,0.06)'},ticks:{color:'#6b7a99'}},x:{grid:{display:false},ticks:{color:'#6b7a99'}}}}
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book an appointment at MediVerse Hospital — multi-step booking with specialist selection, calendar scheduling, and digital confirmation with QR code.">
+  <title>Book Appointment — MediVerse Hospital</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <div class="emergency-ticker">
+    <div class="ticker-label"><i class="fa-solid fa-triangle-exclamation"></i> EMERGENCY</div>
+    <div class="ticker-track">
+      <div class="ticker-inner">
+        <span class="ticker-item"><i class="fa-solid fa-phone"></i> 24/7 Emergency: +91-1800-000-0000</span>
+        <span class="ticker-item"><i class="fa-solid fa-ambulance"></i> Ambulance Available 24/7</span>
+        <span class="ticker-item"><i class="fa-solid fa-phone"></i> 24/7 Emergency: +91-1800-000-0000</span>
+        <span class="ticker-item"><i class="fa-solid fa-ambulance"></i> Ambulance Available 24/7</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">🏥</div>
+        <div class="logo-text"><span class="logo-name">MediVerse</span><span class="logo-tagline">Hospital & Research</span></div>
+      </a>
+      <ul class="nav-menu" id="nav-menu" role="menubar">
+        <li><a href="index.html" class="nav-link" id="nav-home">Home</a></li>
+        <li><a href="specialties.html" class="nav-link" id="nav-specialties">Specialties</a></li>
+        <li><a href="doctors.html" class="nav-link" id="nav-doctors">Doctors</a></li>
+        <li><a href="services.html" class="nav-link" id="nav-services">Services</a></li>
+        <li><a href="ai-health.html" class="nav-link" id="nav-ai">AI Health</a></li>
+        <li><a href="appointments.html" class="nav-link active" id="nav-appointments">Appointments</a></li>
+        <li><a href="patient-portal.html" class="nav-link" id="nav-portal">Patient Portal</a></li>
+        <li><a href="blog.html" class="nav-link" id="nav-blog">Blog</a></li>
+        <li><a href="contact.html" class="nav-link" id="nav-contact">Contact</a></li>
+        <li><a href="appointments.html" class="nav-link nav-cta" id="nav-book">Book Now</a></li>
+      </ul>
+      <div class="nav-controls">
+        <div class="font-size-controls">
+          <button class="font-btn" data-size="A">A</button>
+          <button class="font-btn active" data-size="A+">A+</button>
+          <button class="font-btn" data-size="A++">A++</button>
+        </div>
+        
+        <button class="nav-btn" id="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+      </div>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-hero-mesh"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>Book Appointment</span>
+      </div>
+      <h1 class="page-hero-title">Book Your <span style="background:var(--gradient-accent);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Appointment</span></h1>
+      <p class="page-hero-desc">Schedule a consultation with our world-class specialists in just 4 easy steps.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner">
+      <!-- BOOKING CONTAINER -->
+      <div class="booking-container animate-on-scroll" style="max-width:860px">
+
+        <!-- Steps -->
+        <div class="booking-steps" role="tablist" aria-label="Booking steps">
+          <div class="step-indicator active" id="step-ind-1">
+            <div class="step-num">1</div>
+            <span class="step-label">Select Doctor</span>
+          </div>
+          <div class="step-indicator" id="step-ind-2">
+            <div class="step-num">2</div>
+            <span class="step-label">Choose Date</span>
+          </div>
+          <div class="step-indicator" id="step-ind-3">
+            <div class="step-num">3</div>
+            <span class="step-label">Your Details</span>
+          </div>
+          <div class="step-indicator" id="step-ind-4">
+            <div class="step-num">4</div>
+            <span class="step-label">Confirm</span>
+          </div>
+        </div>
+
+        <div class="booking-body">
+
+          <!-- STEP 1: Select Specialty + Doctor -->
+          <div class="booking-step active" id="step-1" role="tabpanel" aria-label="Step 1: Select doctor">
+            <div class="booking-title">Choose Your Specialist</div>
+            <div class="booking-subtitle">Select the medical specialty and your preferred doctor.</div>
+
+            <div class="form-group">
+              <label class="form-label" for="specialty-select">Medical Specialty <span>*</span></label>
+              <select class="form-select" id="specialty-select">
+                <option value="">— Select Specialty —</option>
+                <option value="Cardiology">❤️ Cardiology</option>
+                <option value="Neurology">🧠 Neurology</option>
+                <option value="Orthopedic Surgery">🦴 Orthopedic Surgery</option>
+                <option value="Oncology">🎗️ Oncology</option>
+                <option value="Pediatrics">👶 Pediatrics</option>
+                <option value="Dermatology">🩺 Dermatology</option>
+                <option value="Gynecology">♀️ Obstetrics & Gynecology</option>
+                <option value="Gastroenterology">🫁 Gastroenterology</option>
+                <option value="Ophthalmology">👁️ Ophthalmology</option>
+                <option value="Nephrology">🫘 Nephrology</option>
+                <option value="Psychiatry">🧠 Psychiatry</option>
+                <option value="Endocrinology">⚗️ Endocrinology</option>
+                <option value="General Medicine">🩺 General Medicine</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="doctor-select">Preferred Doctor <span>*</span></label>
+              <select class="form-select" id="doctor-select">
+                <option value="">— Select Doctor —</option>
+                <option value="Dr. Arjun Mehta">Dr. Arjun Mehta — Cardiology</option>
+                <option value="Dr. Priya Krishnamurthy">Dr. Priya Krishnamurthy — Neurosurgery</option>
+                <option value="Dr. Sanjay Gupta">Dr. Sanjay Gupta — Orthopedics</option>
+                <option value="Dr. Anjali Sharma">Dr. Anjali Sharma — Oncology</option>
+                <option value="Dr. Rohit Verma">Dr. Rohit Verma — Pediatrics</option>
+                <option value="Dr. Neha Agarwal">Dr. Neha Agarwal — Dermatology</option>
+                <option value="Dr. Meera Pillai">Dr. Meera Pillai — Gynecology</option>
+                <option value="Dr. Karthik Rajan">Dr. Karthik Rajan — Gastroenterology</option>
+                <option value="Any Available Doctor">Any Available Doctor</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="visit-type">Visit Type</label>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+                <label style="border:2px solid var(--border-light);border-radius:var(--radius-md);padding:16px;cursor:pointer;transition:all var(--transition-fast);display:flex;flex-direction:column;align-items:center;gap:8px" id="visit-opd">
+                  <input type="radio" name="visit-type" value="OPD" checked style="display:none">
+                  <span style="font-size:28px">🏥</span>
+                  <span style="font-weight:600;font-size:14px;color:var(--text-dark)">OPD</span>
+                  <span style="font-size:12px;color:var(--text-muted)">In-person</span>
+                </label>
+                <label style="border:2px solid var(--border-light);border-radius:var(--radius-md);padding:16px;cursor:pointer;transition:all var(--transition-fast);display:flex;flex-direction:column;align-items:center;gap:8px" id="visit-online">
+                  <input type="radio" name="visit-type" value="Online Consultation" style="display:none">
+                  <span style="font-size:28px">💻</span>
+                  <span style="font-weight:600;font-size:14px;color:var(--text-dark)">Online</span>
+                  <span style="font-size:12px;color:var(--text-muted)">Video call</span>
+                </label>
+                <label style="border:2px solid var(--border-light);border-radius:var(--radius-md);padding:16px;cursor:pointer;transition:all var(--transition-fast);display:flex;flex-direction:column;align-items:center;gap:8px" id="visit-home">
+                  <input type="radio" name="visit-type" value="Home Visit" style="display:none">
+                  <span style="font-size:28px">🏠</span>
+                  <span style="font-weight:600;font-size:14px;color:var(--text-dark)">Home Visit</span>
+                  <span style="font-size:12px;color:var(--text-muted)">Doctor comes</span>
+                </label>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;margin-top:32px">
+              <button class="btn btn-primary" data-next-step>Next <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <!-- STEP 2: Calendar + Time -->
+          <div class="booking-step" id="step-2" role="tabpanel" aria-label="Step 2: Select date and time">
+            <div class="booking-title">Pick Date & Time</div>
+            <div class="booking-subtitle">Choose your preferred appointment date and time slot. <span id="selected-date-label" style="color:var(--accent);font-weight:600"></span></div>
+
+            <div class="calendar-wrap">
+              <div class="calendar-header">
+                <button class="cal-nav-btn" id="cal-prev" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+                <span class="calendar-month" id="calendar-month"></span>
+                <button class="cal-nav-btn" id="cal-next" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+              <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="Appointment calendar"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Select Time Slot</label>
+              <div class="time-slots" id="time-slots" role="group" aria-label="Available time slots"></div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;margin-top:32px">
+              <button class="btn btn-outline-accent" data-prev-step><i class="fa-solid fa-arrow-left"></i> Back</button>
+              <button class="btn btn-primary" data-next-step>Next <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Patient Details -->
+          <div class="booking-step" id="step-3" role="tabpanel" aria-label="Step 3: Patient details">
+            <div class="booking-title">Patient Information</div>
+            <div class="booking-subtitle">Please provide your details for appointment registration.</div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="patient-name">Full Name <span>*</span></label>
+                <input type="text" class="form-input" id="patient-name" placeholder="Your full name" autocomplete="name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="patient-age">Age <span>*</span></label>
+                <input type="number" class="form-input" id="patient-age" placeholder="Age" min="1" max="120" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="patient-phone">Phone Number <span>*</span></label>
+                <input type="tel" class="form-input" id="patient-phone" placeholder="+91 XXXXX XXXXX" autocomplete="tel" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="patient-email">Email Address <span>*</span></label>
+                <input type="email" class="form-input" id="patient-email" placeholder="your@email.com" autocomplete="email" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="patient-gender">Gender</label>
+                <select class="form-select" id="patient-gender">
+                  <option value="">Select Gender</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
+                  <option value="prefer-not">Prefer not to say</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="patient-blood">Blood Group</label>
+                <select class="form-select" id="patient-blood">
+                  <option value="">Unknown</option>
+                  <option>A+</option><option>A-</option>
+                  <option>B+</option><option>B-</option>
+                  <option>O+</option><option>O-</option>
+                  <option>AB+</option><option>AB-</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="patient-symptoms">Symptoms / Reason for Visit</label>
+              <textarea class="form-textarea" id="patient-symptoms" placeholder="Briefly describe your symptoms or reason for the appointment..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="insurance-provider">Insurance Provider</label>
+              <input type="text" class="form-input" id="insurance-provider" placeholder="Eg: Star Health, Niva Bupa, etc.">
+            </div>
+
+            <div style="display:flex;justify-content:space-between;margin-top:32px">
+              <button class="btn btn-outline-accent" data-prev-step><i class="fa-solid fa-arrow-left"></i> Back</button>
+              <button class="btn btn-primary" data-next-step>Review Booking <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <!-- STEP 4: Confirm -->
+          <div class="booking-step" id="step-4" role="tabpanel" aria-label="Step 4: Confirm appointment">
+            <div class="booking-title">Review & Confirm</div>
+            <div class="booking-subtitle">Please verify your appointment details before confirming.</div>
+
+            <div id="confirm-summary" style="background:var(--bg-primary);border:1px solid var(--border-light);border-radius:var(--radius-lg);padding:28px;margin-bottom:28px;font-size:15px;line-height:2;color:var(--text-mid)">
+              <!-- Populated by JS -->
+            </div>
+
+            <div style="background:rgba(243,156,18,0.08);border:1px solid rgba(243,156,18,0.3);border-radius:var(--radius-md);padding:16px;margin-bottom:28px;font-size:13px;color:#b7770d">
+              <i class="fa-solid fa-triangle-exclamation"></i> Please arrive 15 minutes before your scheduled appointment. Carry a government-issued ID and any previous medical records.
+            </div>
+
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:28px">
+              <input type="checkbox" id="terms-check" style="width:18px;height:18px;accent-color:var(--accent)">
+              <label for="terms-check" style="font-size:14px;color:var(--text-mid)">I agree to the <a href="#" style="color:var(--accent)">Terms & Conditions</a> and <a href="#" style="color:var(--accent)">Privacy Policy</a>.</label>
+            </div>
+
+            <div style="display:flex;justify-content:space-between">
+              <button class="btn btn-outline-accent" data-prev-step><i class="fa-solid fa-arrow-left"></i> Edit Details</button>
+              <button class="btn btn-primary btn-lg" id="confirm-appointment">
+                <i class="fa-solid fa-check-circle"></i> Confirm Appointment
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 5: Confirmation -->
+          <div class="booking-step" id="step-confirmation" role="tabpanel" aria-label="Appointment confirmed">
+            <div class="confirmation-card">
+              <div class="confirmation-icon">✅</div>
+              <h2 style="font-family:var(--font-heading);font-size:28px;color:var(--text-dark);margin-bottom:8px">Appointment Confirmed!</h2>
+              <p style="color:var(--text-muted);margin-bottom:24px">Your appointment has been successfully booked. Please save your appointment ID and QR code.</p>
+
+              <div class="appt-id">
+                <div class="appt-id-label">Appointment ID</div>
+                <div class="appt-id-value" id="appointment-id">MV000000</div>
+              </div>
+
+              <div id="qrcode-container" aria-label="QR code for appointment"></div>
+
+              <p style="font-size:13px;color:var(--text-muted);margin:16px 0 28px">Show this QR code at the reception for faster check-in.</p>
+
+              <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+                <button class="btn btn-primary" onclick="downloadAppointmentCard()">
+                  <i class="fa-solid fa-download"></i> Download Card (PDF)
+                </button>
+                <a href="patient-portal.html" class="btn btn-outline-accent">
+                  <i class="fa-solid fa-user"></i> View My Portal
+                </a>
+                <a href="index.html" class="btn btn-outline-accent">
+                  <i class="fa-solid fa-home"></i> Back to Home
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SIDEBAR INFO -->
+      <div style="display:grid;grid-template-columns:1fr 300px;gap:40px;margin-top:64px;align-items:start">
+        <div>
+          <!-- OPD Queue -->
+          <div class="queue-container animate-on-scroll" style="margin-bottom:40px">
+            <h3 style="font-family:var(--font-heading);font-size:22px;color:var(--text-dark);margin-bottom:24px"><i class="fa-solid fa-person-walking-arrow-right" style="color:var(--accent)"></i> Live OPD Queue</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center">
+              <div class="queue-display">
+                <div class="queue-now">NOW SERVING</div>
+                <div class="queue-number" id="current-queue">42</div>
+                <div class="queue-dept" id="queue-dept">Cardiology OPD</div>
+              </div>
+              <div>
+                <div style="margin-bottom:20px">
+                  <div style="font-size:14px;color:var(--text-muted);margin-bottom:6px">Patients Waiting</div>
+                  <div style="font-family:var(--font-heading);font-size:40px;font-weight:700;color:var(--text-dark)" id="wait-count">8</div>
+                </div>
+                <div style="margin-bottom:20px">
+                  <div style="font-size:14px;color:var(--text-muted);margin-bottom:6px">Est. Wait Time</div>
+                  <div style="font-weight:700;color:var(--accent);font-size:20px">~56 minutes</div>
+                </div>
+                <button class="btn btn-primary w-full" id="get-token-btn">
+                  <i class="fa-solid fa-ticket"></i> Get My Token
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card animate-on-scroll" style="margin-bottom:20px">
+            <h4 style="font-weight:700;margin-bottom:16px;color:var(--text-dark)"><i class="fa-solid fa-bed" style="color:var(--accent)"></i> Bed Availability</h4>
+            <div class="status-grid" style="grid-template-columns:1fr 1fr">
+              <div class="bed-card available"><div class="bed-ward">General</div><div class="bed-count">48</div><div class="bed-total">of 200</div></div>
+              <div class="bed-card occupied"><div class="bed-ward">ICU</div><div class="bed-count">12</div><div class="bed-total">of 60</div></div>
+              <div class="bed-card reserved"><div class="bed-ward">Surgery</div><div class="bed-count">6</div><div class="bed-total">of 40</div></div>
+              <div class="bed-card available"><div class="bed-ward">Pediatric</div><div class="bed-count">22</div><div class="bed-total">of 80</div></div>
+            </div>
+          </div>
+
+          <div class="card animate-on-scroll" style="background:var(--gradient-primary)">
+            <h4 style="font-weight:700;margin-bottom:12px;color:white"><i class="fa-solid fa-phone" style="color:var(--accent)"></i> Need Help?</h4>
+            <p style="color:rgba(255,255,255,0.65);font-size:14px;margin-bottom:16px">Our patient care coordinators are available 24/7 to assist you.</p>
+            <a href="tel:+911800000000" class="btn btn-primary w-full" style="justify-content:center">
+              <i class="fa-solid fa-phone"></i> +91-1800-000-0000
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:16px;display:inline-flex">
+          <div class="logo-icon">🏥</div>
+          <div class="logo-text"><span class="logo-name">MediVerse</span><span class="logo-tagline">Hospital & Research</span></div>
+        </a>
+        <p class="footer-desc">Book appointments with 300+ expert doctors across 50+ specialties.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="doctors.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Find a Doctor</a>
+          <a href="specialties.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Specialties</a>
+          <a href="patient-portal.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Patient Portal</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <a href="tel:+911800000000" class="footer-link"><i class="fa-solid fa-phone"></i> +91-1800-000-0000</a>
+          <a href="mailto:info@mediverse.in" class="footer-link"><i class="fa-solid fa-envelope"></i> info@mediverse.in</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 MediVerse Hospital. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="fab-container">
+    <button id="whatsapp-btn" class="fab-btn fab-whatsapp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+    <button id="chat-fab" class="fab-btn fab-chat" aria-label="AI Chat"><i class="fa-solid fa-robot"></i></button>
+  </div>
+  <div class="chat-widget" id="chat-widget">
+    <div class="widget-header">
+      <div class="widget-avatar"><i class="fa-solid fa-robot"></i></div>
+      <div><div class="widget-title">MedBot AI</div><div class="widget-subtitle">Ask me anything</div></div>
+      <button class="widget-close" id="widget-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="widget-messages" id="widget-messages" role="log" aria-live="polite"></div>
+    <div class="widget-input-area">
+      <input type="text" class="widget-input" id="widget-input" placeholder="Type a message..." aria-label="Chat message">
+      <button class="widget-send" id="widget-send" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <div id="doctor-modal" class="modal-overlay"></div>
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initAppointmentSystem();
+      initOPDQueue();
+
+      // Visit type radio styling
+      document.querySelectorAll('label[id^="visit-"]').forEach(lbl => {
+        lbl.addEventListener('click', () => {
+          document.querySelectorAll('label[id^="visit-"]').forEach(l => l.style.borderColor = 'var(--border-light)');
+          lbl.style.borderColor = 'var(--accent)';
+          lbl.style.background = 'rgba(0,212,200,0.05)';
+        });
+      });
+
+      // Terms check
+      const confirmBtn = document.getElementById('confirm-appointment');
+      const termsCheck = document.getElementById('terms-check');
+      if (confirmBtn && termsCheck) {
+        confirmBtn.addEventListener('click', (e) => {
+          if (!termsCheck.checked) {
+            e.stopImmediatePropagation();
+            showToast('Terms Required', 'Please agree to terms & conditions.', 'warning');
+          }
+        }, true);
+      }
+    });
+  </script>
+</body>
+</html>

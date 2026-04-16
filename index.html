@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MediVerse Hospital — World-class multispecialty healthcare with 50+ specialties, 300+ expert doctors, and cutting-edge AI-powered health services.">
+  <title>MediVerse Hospital — World-Class Multispecialty Healthcare</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Emergency Ticker -->
+  <div class="emergency-ticker" role="marquee" aria-label="Emergency information">
+    <div class="ticker-label"><i class="fa-solid fa-triangle-exclamation"></i> EMERGENCY</div>
+    <div class="ticker-track">
+      <div class="ticker-inner" id="ticker-inner">
+        <span class="ticker-item"><i class="fa-solid fa-phone"></i> 24/7 Emergency: +91-1800-000-0000</span>
+        <span class="ticker-item"><i class="fa-solid fa-ambulance"></i> Ambulance Services Available Round the Clock</span>
+        <span class="ticker-item"><i class="fa-solid fa-droplet"></i> Blood Bank: O+ and AB- stocks critically low — Donate Now</span>
+        <span class="ticker-item"><i class="fa-solid fa-bed"></i> ICU Beds Available: 12 | General Beds: 48</span>
+        <span class="ticker-item"><i class="fa-solid fa-stethoscope"></i> New Cardiology Wing Now Open — Advanced Cardiac Care</span>
+        <span class="ticker-item"><i class="fa-solid fa-virus"></i> Free Health Checkup Camp: April 15 — Register at Reception</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="ticker-item"><i class="fa-solid fa-phone"></i> 24/7 Emergency: +91-1800-000-0000</span>
+        <span class="ticker-item"><i class="fa-solid fa-ambulance"></i> Ambulance Services Available Round the Clock</span>
+        <span class="ticker-item"><i class="fa-solid fa-droplet"></i> Blood Bank: O+ and AB- stocks critically low — Donate Now</span>
+        <span class="ticker-item"><i class="fa-solid fa-bed"></i> ICU Beds Available: 12 | General Beds: 48</span>
+        <span class="ticker-item"><i class="fa-solid fa-stethoscope"></i> New Cardiology Wing Now Open — Advanced Cardiac Care</span>
+        <span class="ticker-item"><i class="fa-solid fa-virus"></i> Free Health Checkup Camp: April 15 — Register at Reception</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo" aria-label="MediVerse Hospital Home">
+        <div class="logo-icon" aria-hidden="true">🏥</div>
+        <div class="logo-text">
+          <span class="logo-name">MediVerse</span>
+          <span class="logo-tagline">Hospital & Research</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu" id="nav-menu" role="menubar">
+        <li role="none"><a href="index.html" class="nav-link" id="nav-home" role="menuitem">Home</a></li>
+        <li role="none"><a href="specialties.html" class="nav-link" id="nav-specialties" role="menuitem">Specialties</a></li>
+        <li role="none"><a href="doctors.html" class="nav-link" id="nav-doctors" role="menuitem">Doctors</a></li>
+        <li role="none"><a href="services.html" class="nav-link" id="nav-services" role="menuitem">Services</a></li>
+        <li role="none"><a href="ai-health.html" class="nav-link" id="nav-ai" role="menuitem">AI Health</a></li>
+        <li role="none"><a href="appointments.html" class="nav-link" id="nav-appointments" role="menuitem">Appointments</a></li>
+        <li role="none"><a href="patient-portal.html" class="nav-link" id="nav-portal" role="menuitem">Patient Portal</a></li>
+        <li role="none"><a href="blog.html" class="nav-link" id="nav-blog" role="menuitem">Blog</a></li>
+        <li role="none"><a href="contact.html" class="nav-link" id="nav-contact" role="menuitem">Contact</a></li>
+        <li role="none"><a href="appointments.html" class="nav-link nav-cta" id="nav-book" role="menuitem">Book Now</a></li>
+      </ul>
+
+      <div class="nav-controls" role="toolbar" aria-label="Accessibility controls">
+        <button class="nav-btn" id="theme-toggle" aria-label="Toggle dark/light mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle mobile menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="hero" aria-label="Hero section">
+    <div class="hero-mesh" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge animate-on-scroll" data-i18n="hero-badge">
+          <i class="fa-solid fa-shield-halved"></i>
+          NABL Accredited · JCI Certified
+        </div>
+        <h1 class="hero-title animate-on-scroll animate-delay-1">
+          Your Health is Our<br>
+          <span class="accent-text">Sacred Mission</span>
+        </h1>
+        <p class="hero-desc animate-on-scroll animate-delay-2" data-i18n="hero-desc">
+          Experience world-class medical care at MediVerse — where cutting-edge technology meets compassionate healing. 50+ specialties, 300+ expert doctors, serving over 2 million lives.
+        </p>
+        <div class="hero-actions animate-on-scroll animate-delay-3">
+          <a href="appointments.html" class="btn btn-primary btn-lg">
+            <i class="fa-solid fa-calendar-plus"></i> Book Appointment
+          </a>
+          <a href="ai-health.html" class="btn btn-outline btn-lg">
+            <i class="fa-solid fa-robot"></i> AI Symptom Check
+          </a>
+        </div>
+        <div class="hero-stats animate-on-scroll animate-delay-4">
+          <div class="stat-item">
+            <span class="stat-number" data-count="2000000" data-suffix="+">0</span>
+            <span class="stat-label" data-i18n="stat-lives">Lives Served</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="300" data-suffix="+">0</span>
+            <span class="stat-label" data-i18n="stat-doctors">Expert Doctors</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="50" data-suffix="+">0</span>
+            <span class="stat-label" data-i18n="stat-specialties">Specialties</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual animate-on-scroll animate-delay-2">
+        <div class="hero-cards-grid">
+          <div class="hero-card">
+            <div class="hero-card-icon">❤️</div>
+            <div class="hero-card-title">Heart Surgeries</div>
+            <div class="hero-card-value">12,400+</div>
+            <div class="hero-card-sub">Successful procedures</div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-icon">🧠</div>
+            <div class="hero-card-title">Neuro Cases</div>
+            <div class="hero-card-value">8,200+</div>
+            <div class="hero-card-sub">Successfully treated</div>
+          </div>
+          <div class="hero-card large">
+            <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+              <div class="hero-card-icon">🤖</div>
+              <div style="flex:1">
+                <div class="hero-card-title">AI-Powered Diagnostics</div>
+                <div class="hero-card-sub" style="margin-bottom:12px">Symptom checker, diet planner, and health insights powered by Gemini AI</div>
+                <a href="ai-health.html" class="btn btn-outline-accent btn-sm"><i class="fa-solid fa-arrow-right"></i> Try AI Health</a>
+              </div>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-icon">⭐</div>
+            <div class="hero-card-title">Patient Rating</div>
+            <div class="hero-card-value">4.9/5</div>
+            <div class="hero-card-sub">Based on 85k reviews</div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-icon">🏆</div>
+            <div class="hero-card-title">Awards Won</div>
+            <div class="hero-card-value">120+</div>
+            <div class="hero-card-sub">National & Global</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE STATS DASHBOARD -->
+  <section class="stats-section" aria-label="Hospital statistics">
+    <div class="stats-grid">
+      <div class="stat-block animate-on-scroll">
+        <i class="fa-solid fa-hospital stat-block-icon" aria-hidden="true"></i>
+        <span class="stat-block-number" data-count="25" data-suffix=" Yrs" id="stat-exp">0</span>
+        <span class="stat-block-label" data-i18n="stat-exp">Years of Excellence</span>
+      </div>
+      <div class="stat-block animate-on-scroll animate-delay-1">
+        <i class="fa-solid fa-user-doctor stat-block-icon" aria-hidden="true"></i>
+        <span class="stat-block-number" data-count="300" data-suffix="+">0</span>
+        <span class="stat-block-label" data-i18n="stat-specialists">Expert Specialists</span>
+      </div>
+      <div class="stat-block animate-on-scroll animate-delay-2">
+        <i class="fa-solid fa-bed stat-block-icon" aria-hidden="true"></i>
+        <span class="stat-block-number" data-count="1200" data-suffix="">0</span>
+        <span class="stat-block-label" data-i18n="stat-beds">Hospital Beds</span>
+      </div>
+      <div class="stat-block animate-on-scroll animate-delay-3">
+        <i class="fa-solid fa-syringe stat-block-icon" aria-hidden="true"></i>
+        <span class="stat-block-number" data-count="50000" data-suffix="+">0</span>
+        <span class="stat-block-label" data-i18n="stat-surgeries">Surgeries Annually</span>
+      </div>
+      <div class="stat-block animate-on-scroll animate-delay-4">
+        <i class="fa-solid fa-star stat-block-icon" aria-hidden="true"></i>
+        <span class="stat-block-number" data-count="98" data-suffix="%">0</span>
+        <span class="stat-block-label" data-i18n="stat-satisfaction">Patient Satisfaction</span>
+      </div>
+      <div class="stat-block animate-on-scroll animate-delay-5">
+        <i class="fa-solid fa-globe stat-block-icon" aria-hidden="true"></i>
+        <span class="stat-block-number" data-count="80" data-suffix="+">0</span>
+        <span class="stat-block-label" data-i18n="stat-countries">Countries Served</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIALTIES PREVIEW -->
+  <section class="section" id="specialties-preview" aria-label="Medical specialties">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-badge animate-on-scroll" data-i18n="sec-badge-offer"><i class="fa-solid fa-stethoscope"></i> What We Offer</div>
+        <h2 class="section-title animate-on-scroll animate-delay-1">World-Class<br><span class="text-accent" data-i18n="sec-title-spec">Medical Specialties</span></h2>
+        <p class="section-desc animate-on-scroll animate-delay-2" data-i18n="sec-desc-spec">From routine checkups to complex surgeries — our 50+ specialties cover every aspect of your health journey.</p>
+      </div>
+      <div class="specialties-grid">
+        <div class="specialty-card animate-on-scroll" onclick="window.location.href='specialties.html'" role="button" tabindex="0" aria-label="Cardiology">
+          <div class="specialty-icon">❤️</div>
+          <div class="specialty-name">Cardiology</div>
+          <div class="specialty-count">42 Doctors</div>
+        </div>
+        <div class="specialty-card animate-on-scroll animate-delay-1" onclick="window.location.href='specialties.html'" role="button" tabindex="0" aria-label="Neurology">
+          <div class="specialty-icon">🧠</div>
+          <div class="specialty-name">Neurology</div>
+          <div class="specialty-count">28 Doctors</div>
+        </div>
+        <div class="specialty-card animate-on-scroll animate-delay-2" onclick="window.location.href='specialties.html'" role="button" tabindex="0" aria-label="Orthopedics">
+          <div class="specialty-icon">🦴</div>
+          <div class="specialty-name">Orthopedics</div>
+          <div class="specialty-count">35 Doctors</div>
+        </div>
+        <div class="specialty-card animate-on-scroll animate-delay-3" onclick="window.location.href='specialties.html'" role="button" tabindex="0" aria-label="Oncology">
+          <div class="specialty-icon">🎗️</div>
+          <div class="specialty-name">Oncology</div>
+          <div class="specialty-count">22 Doctors</div>
+        </div>
+        <div class="specialty-card animate-on-scroll animate-delay-4" onclick="window.location.href='specialties.html'" role="button" tabindex="0" aria-label="Pediatrics">
+          <div class="specialty-icon">👶</div>
+          <div class="specialty-name">Pediatrics</div>
+          <div class="specialty-count">19 Doctors</div>
+        </div>
+        <div class="specialty-card animate-on-scroll animate-delay-5" onclick="window.location.href='specialties.html'" role="button" tabindex="0" aria-label="Dermatology">
+          <div class="specialty-icon">🩺</div>
+          <div class="specialty-name">Dermatology</div>
+          <div class="specialty-count">16 Doctors</div>
+        </div>
+        <div class="specialty-card animate-on-scroll" onclick="window.location.href='specialties.html'" role="button" tabindex="0" aria-label="Ophthalmology">
+          <div class="specialty-icon">👁️</div>
+          <div class="specialty-name">Ophthalmology</div>
+          <div class="specialty-count">14 Doctors</div>
+        </div>
+        <div class="specialty-card animate-on-scroll animate-delay-1" onclick="window.location.href='specialties.html'" role="button" tabindex="0" aria-label="Gastroenterology">
+          <div class="specialty-icon">🫁</div>
+          <div class="specialty-name">Gastroenterology</div>
+          <div class="specialty-count">12 Doctors</div>
+        </div>
+        <div class="specialty-card animate-on-scroll animate-delay-2" onclick="window.location.href='specialties.html'" role="button" tabindex="0" aria-label="Nephrology">
+          <div class="specialty-icon">🫘</div>
+          <div class="specialty-name">Nephrology</div>
+          <div class="specialty-count">18 Doctors</div>
+        </div>
+        <div class="specialty-card animate-on-scroll animate-delay-3 view-all-card" onclick="window.location.href='specialties.html'" role="button" tabindex="0" aria-label="View all specialties" style="background:rgba(0,212,200,0.06);border-color:rgba(0,212,200,0.3)">
+          <div class="specialty-icon" style="background:var(--gradient-accent)">➕</div>
+          <div class="specialty-name text-accent">View All 50+</div>
+          <div class="specialty-count">Specialties</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE HOSPITAL OPERATIONS -->
+  <section class="section" id="live-dashboard" aria-label="Live Hospital Dashboard">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-badge animate-on-scroll" style="background:rgba(231,76,60,0.1);color:#e74c3c;border-color:rgba(231,76,60,0.3)">
+          <span class="pulse-ring" style="background:#e74c3c;width:8px;height:8px;margin-right:4px"></span> LIVE TELEMETRY
+        </div>
+        <h2 class="section-title animate-on-scroll animate-delay-1">Resource & Bed <span class="text-accent">Availability</span></h2>
+        <p class="section-desc animate-on-scroll animate-delay-2">Real-time tracking of critical hospital resources to ensure transparency and rapid emergency response.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:24px" class="animate-on-scroll animate-delay-2">
+        
+        <!-- ICU Beds -->
+        <div class="card" style="position:relative;overflow:hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <h3 style="font-size:16px;font-weight:700;color:var(--text-dark)"><i class="fa-solid fa-bed-pulse" style="color:var(--accent);margin-right:8px"></i>ICU Beds</h3>
+            <span id="icu-status" style="font-size:12px;font-weight:700;padding:4px 8px;border-radius:12px;background:rgba(231,76,60,0.1);color:#e74c3c">Critical</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:12px">
+            <span id="icu-count" style="font-size:36px;font-weight:800;color:var(--text-dark);font-family:var(--font-heading);transition:color 0.3s">12</span>
+            <span style="font-size:14px;color:var(--text-muted)">/ 150 Available</span>
+          </div>
+          <div style="width:100%;height:6px;background:var(--border-light);border-radius:3px;overflow:hidden">
+            <div id="icu-bar" style="width:92%;height:100%;background:#e74c3c;transition:width 1s ease"></div>
+          </div>
+          <div style="margin-top:12px;font-size:12px;color:var(--text-muted);display:flex;justify-content:space-between">
+            <span>Last Updated: <span id="icu-time">Just now</span></span>
+          </div>
+        </div>
+
+        <!-- Ventilators -->
+        <div class="card" style="position:relative;overflow:hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <h3 style="font-size:16px;font-weight:700;color:var(--text-dark)"><i class="fa-solid fa-mask-ventilator" style="color:#3498db;margin-right:8px"></i>Ventilators</h3>
+            <span id="vent-status" style="font-size:12px;font-weight:700;padding:4px 8px;border-radius:12px;background:rgba(46,204,113,0.1);color:#2ecc71">Optimal</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:12px">
+            <span id="vent-count" style="font-size:36px;font-weight:800;color:var(--text-dark);font-family:var(--font-heading);transition:color 0.3s">45</span>
+            <span style="font-size:14px;color:var(--text-muted)">/ 80 Available</span>
+          </div>
+          <div style="width:100%;height:6px;background:var(--border-light);border-radius:3px;overflow:hidden">
+            <div id="vent-bar" style="width:43%;height:100%;background:#2ecc71;transition:width 1s ease"></div>
+          </div>
+        </div>
+
+        <!-- Blood Bank -->
+        <div class="card">
+          <h3 style="font-size:16px;font-weight:700;color:var(--text-dark);margin-bottom:16px"><i class="fa-solid fa-droplet" style="color:#e74c3c;margin-right:8px"></i>Blood Bank Stocks</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div style="padding:12px;border:1px solid var(--border-light);border-radius:var(--radius-md);text-align:center;transition:background 0.3s" id="blood-o-card">
+              <div style="font-size:18px;font-weight:800;color:#e74c3c;margin-bottom:4px">O+</div>
+              <div id="blood-o-count" style="font-size:24px;font-weight:700;color:var(--text-dark)">24 <span style="font-size:12px;font-weight:400;color:var(--text-muted)">Units</span></div>
+            </div>
+            <div style="padding:12px;border:1px solid var(--border-light);border-radius:var(--radius-md);text-align:center;transition:background 0.3s" id="blood-ab-card">
+              <div style="font-size:18px;font-weight:800;color:#e74c3c;margin-bottom:4px">AB-</div>
+              <div id="blood-ab-count" style="font-size:24px;font-weight:700;color:var(--text-dark)">5 <span style="font-size:12px;font-weight:400;color:var(--text-muted)">Units</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED DOCTORS -->
+  <section class="section" id="featured-doctors" aria-label="Featured doctors">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-badge animate-on-scroll" data-i18n="sec-badge-dr"><i class="fa-solid fa-user-doctor"></i> Our Specialists</div>
+        <h2 class="section-title animate-on-scroll animate-delay-1">Meet Our <span class="text-accent" data-i18n="sec-title-dr">Expert Doctors</span></h2>
+        <p class="section-desc animate-on-scroll animate-delay-2" data-i18n="sec-desc-dr">Our team of 300+ world-renowned specialists brings decades of experience and a passion for healing.</p>
+      </div>
+      <div class="doctors-grid" id="home-doctors-grid">
+        <!-- Dynamically populated -->
+      </div>
+      <div style="text-align:center;margin-top:48px" class="animate-on-scroll">
+        <a href="doctors.html" class="btn btn-outline-accent btn-lg">
+          <i class="fa-solid fa-users"></i> View All 300+ Doctors
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES PREVIEW -->
+  <section class="section" style="background:var(--bg-card);border-top:1px solid var(--border-light)" aria-label="Services preview">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-badge animate-on-scroll" data-i18n="sec-badge-svc"><i class="fa-solid fa-heart-pulse"></i> Our Services</div>
+        <h2 class="section-title animate-on-scroll animate-delay-1">Comprehensive <span class="text-accent" data-i18n="sec-title-svc">Healthcare Services</span></h2>
+        <p class="section-desc animate-on-scroll animate-delay-2" data-i18n="sec-desc-svc">From preventive care to complex treatments — we offer end-to-end healthcare solutions.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card animate-on-scroll">
+          <div class="service-icon" style="background:rgba(0,212,200,0.1)">🚑</div>
+          <div class="service-title">Emergency & Trauma</div>
+          <div class="service-desc">Round-the-clock emergency care with dedicated trauma bays, rapid response teams, and advanced life support.</div>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> 24/7 Emergency Response</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Dedicated Trauma ICU</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Air Ambulance Support</div>
+          </div>
+        </div>
+        <div class="service-card animate-on-scroll animate-delay-1">
+          <div class="service-icon" style="background:rgba(0,100,200,0.1)">🔬</div>
+          <div class="service-title">Advanced Diagnostics</div>
+          <div class="service-desc">State-of-the-art diagnostic facilities including AI-assisted imaging, molecular diagnostics, and genomics.</div>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> 3T MRI & 256-slice CT</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> AI Radiology</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Same-day Results</div>
+          </div>
+        </div>
+        <div class="service-card animate-on-scroll animate-delay-2">
+          <div class="service-icon" style="background:rgba(139,92,246,0.1)">🤖</div>
+          <div class="service-title">Robotic Surgery</div>
+          <div class="service-desc">Minimally invasive robotic procedures for precision surgery, reduced recovery time and better outcomes.</div>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Da Vinci Surgical System</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Minimal Scarring</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Faster Recovery</div>
+          </div>
+        </div>
+        <div class="service-card animate-on-scroll animate-delay-3">
+          <div class="service-icon" style="background:rgba(16,185,129,0.1)">💊</div>
+          <div class="service-title">Pharmacy & Lab</div>
+          <div class="service-desc">In-house pharmacy with 5000+ medicines, home delivery, and NABL-accredited laboratory services.</div>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> 24/7 Pharmacy</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Home Medicine Delivery</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Digital Prescriptions</div>
+          </div>
+        </div>
+        <div class="service-card animate-on-scroll animate-delay-4">
+          <div class="service-icon" style="background:rgba(245,158,11,0.1)">🧘</div>
+          <div class="service-title">Rehabilitation</div>
+          <div class="service-desc">Comprehensive post-treatment rehabilitation including physical therapy, occupational therapy, and mental wellness.</div>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Physiotherapy</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Mental Health Support</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Home Visit Programs</div>
+          </div>
+        </div>
+        <div class="service-card animate-on-scroll animate-delay-5">
+          <div class="service-icon" style="background:rgba(236,72,153,0.1)">🩺</div>
+          <div class="service-title">Preventive Care</div>
+          <div class="service-desc">Comprehensive health packages, executive checkups, and wellness programs to keep you ahead of illness.</div>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Annual Health Checkups</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Cancer Screening</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Vaccination Programs</div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:48px" class="animate-on-scroll">
+        <a href="services.html" class="btn btn-primary btn-lg">
+          <i class="fa-solid fa-arrow-right"></i> Explore All Services
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section" aria-label="Patient testimonials">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-badge animate-on-scroll" data-i18n="sec-badge-test"><i class="fa-solid fa-star"></i> Patient Stories</div>
+        <h2 class="section-title animate-on-scroll animate-delay-1">Real Stories, <span class="text-accent" data-i18n="sec-title-test">Real Healing</span></h2>
+        <p class="section-desc animate-on-scroll animate-delay-2" data-i18n="sec-desc-test">Don't just take our word for it — hear directly from patients who've experienced our care.</p>
+      </div>
+      <div class="testimonials-slider">
+        <div class="testimonial-card animate-on-scroll">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">After my complex heart surgery at MediVerse, I was back home within 7 days. The care I received was extraordinary — from the surgical team to every nurse on the ward. Truly world-class.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&q=80" alt="Rajesh Sharma">
+            </div>
+            <div>
+              <div class="testimonial-name">Rajesh </div>
+              <div class="testimonial-detail">Cardiac Patient · Delhi <span class="stars" style="font-size:11px">★★★★★</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card animate-on-scroll animate-delay-1">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">The oncology team at MediVerse gave me hope when I had none. Three years later, I'm cancer-free. Their precision treatments and emotional support changed everything for our family.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">
+              <img src="https://images.unsplash.com/photo-1494790108755-2616b612b5bc?w=100&h=100&fit=crop&q=80" alt="Priya Nair">
+            </div>
+            <div>
+              <div class="testimonial-name">Priya </div>
+              <div class="testimonial-detail">Cancer Survivor · Chennai <span class="stars" style="font-size:11px">★★★★★</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card animate-on-scroll animate-delay-2">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">I flew from Dubai specifically for knee replacement surgery. The robotic surgery was seamless, the facilities are premium, and the doctors are as good as any in Europe. Highly recommend.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&q=80" alt="Ahmed Al Rashid">
+            </div>
+            <div>
+              <div class="testimonial-name">Ahmed Al Rashid</div>
+              <div class="testimonial-detail">Medical Tourist · Dubai <span class="stars" style="font-size:11px">★★★★★</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTIONS -->
+  <section class="stats-section" aria-label="Emergency services CTA">
+    <div class="section-inner" style="position:relative;z-index:1">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;flex-wrap:wrap">
+        <div class="animate-on-scroll">
+          <h2 style="font-family:var(--font-heading);font-size:40px;font-weight:700;color:white;margin-bottom:16px" data-i18n="cta-title">Need Immediate <span class="text-accent">Medical Care?</span></h2>
+          <p style="color:rgba(255,255,255,0.7);font-size:17px;line-height:1.7;margin-bottom:32px" data-i18n="cta-desc">Our emergency department operates 24/7 with advanced life-support equipment and rapid-response trauma teams ready to help you.</p>
+          <div style="display:flex;gap:16px;flex-wrap:wrap">
+            <a href="tel:+911800000000" class="btn btn-danger btn-lg"><i class="fa-solid fa-phone"></i> Call Emergency</a>
+            <a href="appointments.html" class="btn btn-outline btn-lg"><i class="fa-solid fa-calendar"></i> Book Consultation</a>
+          </div>
+        </div>
+        <div class="animate-on-scroll animate-delay-2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="hero-card">
+            <div class="hero-card-icon">🚑</div>
+            <div class="hero-card-title">Ambulance</div>
+            <div class="hero-card-sub">Arrives in &lt;8 min</div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-icon">🏥</div>
+            <div class="hero-card-title">ER Wait Time</div>
+            <div class="hero-card-sub">Avg &lt;4 minutes</div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-icon">💊</div>
+            <div class="hero-card-title">ICU Capacity</div>
+            <div class="hero-card-sub">150 Critical Beds</div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-icon">👨‍⚕️</div>
+            <div class="hero-card-title">On-Call Docs</div>
+            <div class="hero-card-sub">20+ Specialists</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section class="section" aria-label="Achievements and recognition">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-badge animate-on-scroll" data-i18n="sec-badge-award"><i class="fa-solid fa-trophy"></i> Our Recognition</div>
+        <h2 class="section-title animate-on-scroll animate-delay-1">Awards & <span class="text-accent" data-i18n="sec-title-award">Certifications</span></h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px">
+        <div class="card animate-on-scroll" style="text-align:center">
+          <div style="font-size:40px;margin-bottom:12px">🏅</div>
+          <div style="font-weight:700;color:var(--text-dark);margin-bottom:6px">JCI Accreditation</div>
+          <div style="font-size:13px;color:var(--text-muted)">Joint Commission International</div>
+        </div>
+        <div class="card animate-on-scroll animate-delay-1" style="text-align:center">
+          <div style="font-size:40px;margin-bottom:12px">🔬</div>
+          <div style="font-weight:700;color:var(--text-dark);margin-bottom:6px">NABL Certified</div>
+          <div style="font-size:13px;color:var(--text-muted)">Lab Quality Standard</div>
+        </div>
+        <div class="card animate-on-scroll animate-delay-2" style="text-align:center">
+          <div style="font-size:40px;margin-bottom:12px">🏆</div>
+          <div style="font-weight:700;color:var(--text-dark);margin-bottom:6px">Best Hospital 2024</div>
+          <div style="font-size:13px;color:var(--text-muted)">Economic Times Awards</div>
+        </div>
+        <div class="card animate-on-scroll animate-delay-3" style="text-align:center">
+          <div style="font-size:40px;margin-bottom:12px">⭐</div>
+          <div style="font-weight:700;color:var(--text-dark);margin-bottom:6px">5-Star Rating</div>
+          <div style="font-size:13px;color:var(--text-muted)">Government of India</div>
+        </div>
+        <div class="card animate-on-scroll animate-delay-4" style="text-align:center">
+          <div style="font-size:40px;margin-bottom:12px">🌍</div>
+          <div style="font-weight:700;color:var(--text-dark);margin-bottom:6px">ISO 9001:2015</div>
+          <div style="font-size:13px;color:var(--text-muted)">Quality Management</div>
+        </div>
+        <div class="card animate-on-scroll animate-delay-5" style="text-align:center">
+          <div style="font-size:40px;margin-bottom:12px">💚</div>
+          <div style="font-weight:700;color:var(--text-dark);margin-bottom:6px">Green Hospital</div>
+          <div style="font-size:13px;color:var(--text-muted)">Eco-Certified Facility</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:16px;display:inline-flex">
+          <div class="logo-icon">🏥</div>
+          <div class="logo-text">
+            <span class="logo-name">MediVerse</span>
+            <span class="logo-tagline">Hospital & Research</span>
+          </div>
+        </a>
+        <p class="footer-desc" data-i18n="footer-desc">MediVerse Hospital is a world-class multispecialty healthcare institution committed to delivering exceptional medical care through innovation, compassion, and expertise.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="social-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Quick Links</div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="specialties.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Specialties</a>
+          <a href="doctors.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Find a Doctor</a>
+          <a href="appointments.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Book Appointment</a>
+          <a href="services.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Services</a>
+          <a href="ai-health.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> AI Health</a>
+          <a href="patient-portal.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Patient Portal</a>
+        </nav>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Top Specialties</div>
+        <div class="footer-links">
+          <a href="specialties.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Cardiology</a>
+          <a href="specialties.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Neurology</a>
+          <a href="specialties.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Oncology</a>
+          <a href="specialties.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Orthopedics</a>
+          <a href="specialties.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Pediatrics</a>
+          <a href="specialties.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> View All 50+</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <a href="tel:+911800000000" class="footer-link"><i class="fa-solid fa-phone"></i> +91-1800-000-0000</a>
+          <a href="mailto:info@mediverse.in" class="footer-link"><i class="fa-solid fa-envelope"></i> info@mediverse.in</a>
+          <a href="contact.html" class="footer-link"><i class="fa-solid fa-location-dot"></i> New Delhi, India</a>
+          <a href="#" class="footer-link"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Newsletter</div>
+        <p style="font-size:14px;color:rgba(255,255,255,0.55);margin-bottom:16px;line-height:1.6" data-i18n="footer-newsletter">Subscribe to get health tips, news, and appointment reminders.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault();showToast('Subscribed!','Thank you for subscribing to our newsletter.','success')">
+          <input type="email" class="newsletter-input" placeholder="Your email" aria-label="Email for newsletter" required>
+          <button type="submit" class="newsletter-btn" data-i18n="footer-subscribe">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy" data-i18n="footer-copyright">© 2024 MediVerse Hospital & Research. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#" class="footer-bottom-link">Privacy Policy</a>
+        <a href="#" class="footer-bottom-link">Terms of Service</a>
+        <a href="#" class="footer-bottom-link">Cookie Policy</a>
+        <a href="#" class="footer-bottom-link">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Buttons -->
+  <div class="fab-container" role="complementary" aria-label="Contact shortcuts">
+    <button id="whatsapp-btn" class="fab-btn fab-whatsapp" aria-label="Chat on WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </button>
+    <button id="chat-fab" class="fab-btn fab-chat" aria-label="Open AI chat assistant">
+      <i class="fa-solid fa-robot"></i>
+    </button>
+  </div>
+
+  <!-- Chat Widget -->
+  <div class="chat-widget" id="chat-widget" role="dialog" aria-label="AI Health Assistant">
+    <div class="widget-header">
+      <div class="widget-avatar"><i class="fa-solid fa-robot"></i></div>
+      <div>
+        <div class="widget-title">MedBot AI</div>
+        <div class="widget-subtitle">Ask me anything about your health</div>
+      </div>
+      <button class="widget-close" id="widget-close" aria-label="Close chat"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="widget-messages" id="widget-messages" role="log" aria-live="polite"></div>
+    <div class="widget-input-area">
+      <input type="text" class="widget-input" id="widget-input" placeholder="Type a message..." aria-label="Chat message">
+      <button class="widget-send" id="widget-send" aria-label="Send message"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- Doctor Modal -->
+  <div id="doctor-modal" class="modal-overlay" role="dialog" aria-modal="true"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="script.js"></script>
+  <script>
+    // Home page specific: populate featured doctors
+    const featuredDoctors = [
+      {
+        id: 1,
+        name: 'Dr. Arjun Mehta',
+        specialty: 'Interventional Cardiology',
+        experience: '22 Years',
+        rating: 4.9,
+        reviews: 1240,
+        languages: ['English', 'Hindi', 'Gujarati'],
+        img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=300&fit=crop&q=80',
+        available: true,
+        bio: 'Dr. Arjun Mehta is a pioneer in interventional cardiology with over 22 years of experience. He has performed over 8,000 cardiac catheterization procedures and is a fellow of the American College of Cardiology.',
+        achievements: ['FACC – Fellow, American College of Cardiology', 'Padma Shri Awardee 2022', 'Ex-Director, AIIMS Cardiology', 'Author of 120+ peer-reviewed papers', '8,000+ cardiac interventions', 'Gold Medal, MBBS – Delhi University'],
+        availability: [
+          { day: 'Mon', available: true, time: '9-1pm' },
+          { day: 'Tue', available: true, time: '2-6pm' },
+          { day: 'Wed', available: false, time: 'Off' },
+          { day: 'Thu', available: true, time: '9-1pm' },
+          { day: 'Fri', available: true, time: '2-6pm' },
+          { day: 'Sat', available: true, time: '9-12' },
+          { day: 'Sun', available: false, time: 'Off' },
+        ],
+        reviews: [
+          { name: 'Ramesh Kumar', rating: 5, date: 'Mar 2024', text: 'Dr. Mehta saved my life. His expertise and calm demeanor during my procedure was remarkable.' },
+          { name: 'Sunita Patel', rating: 5, date: 'Feb 2024', text: 'Best cardiologist in India. Very thorough, explains everything clearly. Highly recommended.' },
+        ]
+      },
+      {
+        id: 2,
+        name: 'Dr. Priya Krishnamurthy',
+        specialty: 'Neurosurgery',
+        experience: '18 Years',
+        rating: 4.8,
+        reviews: 890,
+        languages: ['English', 'Tamil', 'Hindi'],
+        img: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=300&fit=crop&q=80',
+        available: true,
+        bio: 'Dr. Priya Krishnamurthy is one of India\'s leading neurosurgeons, renowned for minimally invasive spine surgeries and brain tumor resections. She trained at Mayo Clinic, USA, before returning to serve India.',
+        achievements: ['Fellowship – Mayo Clinic, USA', 'Best Neurosurgeon – FOGSI 2023', 'Pioneer in Endoscopic Brain Surgery', '5,000+ successful neurosurgeries', 'TED Talk on Neuroscience', 'Nominated – Forbes Healthcare'],
+        availability: [
+          { day: 'Mon', available: false, time: 'Surgery' },
+          { day: 'Tue', available: true, time: '10-2pm' },
+          { day: 'Wed', available: true, time: '9-1pm' },
+          { day: 'Thu', available: false, time: 'Surgery' },
+          { day: 'Fri', available: true, time: '2-6pm' },
+          { day: 'Sat', available: true, time: '9-12' },
+          { day: 'Sun', available: false, time: 'Off' },
+        ],
+        reviews: [
+          { name: 'James Wilson', rating: 5, date: 'Apr 2024', text: 'Dr. Priya removed my brain tumor with exceptional precision. I am forever grateful.' },
+          { name: 'Meera Nair', rating: 5, date: 'Jan 2024', text: 'Incredibly skilled and compassionate. Explained every step of the surgery process.' },
+        ]
+      },
+      {
+        id: 3,
+        name: 'Dr. Sanjay Gupta',
+        specialty: 'Orthopedic Surgery',
+        experience: '20 Years',
+        rating: 4.9,
+        reviews: 1100,
+        languages: ['English', 'Hindi', 'Punjabi'],
+        img: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400&h=300&fit=crop&q=80',
+        available: false,
+        bio: 'Dr. Sanjay Gupta is a renowned orthopedic surgeon specializing in joint replacements and sports injuries. He has pioneered robotic knee replacement surgery in India with over 6,000 successful procedures.',
+        achievements: ['Robotic Surgery Expert – Asia Pacific', 'Ex-Team Doctor – Indian Cricket Team', '6,000+ joint replacement surgeries', 'Visiting Professor – Oxford', 'Best Orthopedic Surgeon 2022-23', 'Co-author: "Robotic Orthopedics"'],
+        availability: [
+          { day: 'Mon', available: true, time: '9-1pm' },
+          { day: 'Tue', available: false, time: 'Surgery' },
+          { day: 'Wed', available: true, time: '2-6pm' },
+          { day: 'Thu', available: true, time: '9-1pm' },
+          { day: 'Fri', available: false, time: 'Surgery' },
+          { day: 'Sat', available: false, time: 'Off' },
+          { day: 'Sun', available: false, time: 'Off' },
+        ],
+        reviews: [
+          { name: 'Vikram Singh', rating: 5, date: 'Mar 2024', text: 'Got bilateral knee replacement by Dr. Gupta. Walking normally again after 5 years of pain.' },
+          { name: 'Lisa Fernandez', rating: 4, date: 'Feb 2024', text: 'Very professional and knowledgeable. My shoulder surgery was a complete success.' },
+        ]
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('home-doctors-grid');
+      if (grid) {
+        grid.innerHTML = featuredDoctors.map(d => `
+          <div class="doctor-card animate-on-scroll" data-specialty="${d.specialty}">
+            <div class="doctor-img-wrap">
+              <img src="${d.img}" alt="Dr. ${d.name}" loading="lazy">
+              <div class="doctor-availability">
+                <span class="availability-dot ${d.available ? 'available' : 'busy'}"></span>
+                <span style="color:white;font-size:11px">${d.available ? 'Available Today' : 'Busy Today'}</span>
+              </div>
+            </div>
+            <div class="doctor-body">
+              <div class="doctor-name">${d.name}</div>
+              <div class="doctor-specialty">${d.specialty}</div>
+              <div class="doctor-meta">
+                <div class="doctor-meta-item"><i class="fa-solid fa-briefcase"></i> ${d.experience}</div>
+                <div class="doctor-meta-item"><i class="fa-solid fa-users"></i> ${d.reviews.toLocaleString()} patients</div>
+              </div>
+              <div class="doctor-rating">
+                <span class="stars">${'★'.repeat(Math.floor(d.rating))}${'☆'.repeat(5 - Math.floor(d.rating))}</span>
+                <span class="rating-value">${d.rating}</span>
+                <span class="rating-count">(${d.reviews.toLocaleString()} reviews)</span>
+              </div>
+              <div class="doctor-languages">
+                ${d.languages.map(l => `<span class="lang-tag">${l}</span>`).join('')}
+              </div>
+              <div class="doctor-actions">
+                <a href="appointments.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-calendar-plus"></i> Book Now</a>
+                <button class="btn btn-outline-accent btn-sm" onclick="openDoctorModal(featuredDoctors[${d.id - 1}])"><i class="fa-solid fa-user"></i> Profile</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+        initScrollAnimations();
+      }
+
+      initCharts();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact MediVerse Hospital — Location, phone, email, and online message form. Available 24/7 for emergencies.">
+  <title>Contact Us — MediVerse Hospital</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+  <div class="emergency-ticker">
+    <div class="ticker-label"><i class="fa-solid fa-triangle-exclamation"></i> EMERGENCY</div>
+    <div class="ticker-track">
+      <div class="ticker-inner">
+        <span class="ticker-item"><i class="fa-solid fa-phone"></i> 24/7 Emergency: +91-1800-000-0000</span>
+        <span class="ticker-item"><i class="fa-solid fa-location-dot"></i> MediVerse Hospital, Sector 18, Noida, Delhi NCR</span>
+        <span class="ticker-item"><i class="fa-solid fa-phone"></i> 24/7 Emergency: +91-1800-000-0000</span>
+        <span class="ticker-item"><i class="fa-solid fa-location-dot"></i> MediVerse Hospital, Sector 18, Noida, Delhi NCR</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar" role="navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">🏥</div>
+        <div class="logo-text"><span class="logo-name">MediVerse</span><span class="logo-tagline">Hospital & Research</span></div>
+      </a>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html" class="nav-link" id="nav-home">Home</a></li>
+        <li><a href="specialties.html" class="nav-link" id="nav-specialties">Specialties</a></li>
+        <li><a href="doctors.html" class="nav-link" id="nav-doctors">Doctors</a></li>
+        <li><a href="services.html" class="nav-link" id="nav-services">Services</a></li>
+        <li><a href="ai-health.html" class="nav-link" id="nav-ai">AI Health</a></li>
+        <li><a href="appointments.html" class="nav-link" id="nav-appointments">Appointments</a></li>
+        <li><a href="patient-portal.html" class="nav-link" id="nav-portal">Patient Portal</a></li>
+        <li><a href="blog.html" class="nav-link" id="nav-blog">Blog</a></li>
+        <li><a href="contact.html" class="nav-link active" id="nav-contact">Contact</a></li>
+        <li><a href="appointments.html" class="nav-link nav-cta" id="nav-book">Book Now</a></li>
+      </ul>
+      <div class="nav-controls">
+        <div class="font-size-controls">
+          <button class="font-btn" data-size="A">A</button>
+          <button class="font-btn active" data-size="A+">A+</button>
+          <button class="font-btn" data-size="A++">A++</button>
+        </div>
+        
+        <button class="nav-btn" id="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+      </div>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-hero-mesh"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">›</span><span>Contact</span></div>
+      <h1 class="page-hero-title">Get in <span style="background:var(--gradient-accent);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Touch</span></h1>
+      <p class="page-hero-desc">We're here when you need us. Reach our compassionate care team 24/7 through any channel.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner">
+
+      <!-- Quick Contact Cards -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;margin-bottom:64px">
+        <a href="tel:+911800000000" class="card animate-on-scroll" style="text-align:center;text-decoration:none">
+          <div style="width:56px;height:56px;background:rgba(231,76,60,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px">📞</div>
+          <div style="font-weight:700;color:var(--text-dark);margin-bottom:4px">Emergency Helpline</div>
+          <div style="color:var(--accent);font-size:15px;font-weight:600">+91-1800-000-0000</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px">Available 24/7</div>
+        </a>
+        <a href="tel:+911140000000" class="card animate-on-scroll animate-delay-1" style="text-align:center;text-decoration:none">
+          <div style="width:56px;height:56px;background:rgba(0,212,200,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px">🏥</div>
+          <div style="font-weight:700;color:var(--text-dark);margin-bottom:4px">OPD Appointments</div>
+          <div style="color:var(--accent);font-size:15px;font-weight:600">+91-11-4000-0000</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px">Mon–Sat: 8AM–8PM</div>
+        </a>
+        <a href="mailto:info@mediverse.in" class="card animate-on-scroll animate-delay-2" style="text-align:center;text-decoration:none">
+          <div style="width:56px;height:56px;background:rgba(139,92,246,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px">📧</div>
+          <div style="font-weight:700;color:var(--text-dark);margin-bottom:4px">Email Us</div>
+          <div style="color:var(--accent);font-size:14px;font-weight:600">info@mediverse.in</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px">Reply within 24 hours</div>
+        </a>
+        <a href="https://wa.me/919999999999" target="_blank" class="card animate-on-scroll animate-delay-3" style="text-align:center;text-decoration:none">
+          <div style="width:56px;height:56px;background:rgba(37,211,102,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px">💬</div>
+          <div style="font-weight:700;color:var(--text-dark);margin-bottom:4px">WhatsApp</div>
+          <div style="color:#25D366;font-size:15px;font-weight:600">+91-99999-99999</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px">Quick responses</div>
+        </a>
+      </div>
+
+      <!-- Contact Grid -->
+      <div class="contact-grid">
+        <!-- Info Panel -->
+        <div class="contact-info-card animate-on-scroll">
+          <h2 class="contact-info-title">Let's Connect</h2>
+          <p class="contact-info-desc">Our patient care team is available around the clock to answer your queries and help you access the care you need.</p>
+
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <div class="contact-item-title">Hospital Address</div>
+              <div class="contact-item-text">MediVerse Hospital & Research Centre<br>Plot No. 18, Sector 18, Noida<br>Uttar Pradesh – 201301, India</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <div class="contact-item-title">Phone Numbers</div>
+              <div class="contact-item-text">
+                Emergency (24/7): +91-1800-000-0000<br>
+                OPD: +91-11-4000-0000<br>
+                Billing: +91-11-4000-0001
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fa-solid fa-clock"></i></div>
+            <div>
+              <div class="contact-item-title">Working Hours</div>
+              <div class="contact-item-text">
+                OPD: Mon–Sat, 8:00 AM – 8:00 PM<br>
+                Emergency: 24/7 including holidays<br>
+                Pharmacy: 24/7
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <div class="contact-item-title">Email</div>
+              <div class="contact-item-text">
+                General: info@mediverse.in<br>
+                Medical Records: records@mediverse.in<br>
+                Careers: hr@mediverse.in
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:32px;position:relative">
+            <div class="contact-item-title" style="margin-bottom:16px;color:white">Follow Us</div>
+            <div style="display:flex;gap:12px">
+              <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#" class="social-btn" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" class="social-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-wrap animate-on-scroll animate-delay-1">
+          <h2 style="font-family:var(--font-heading);font-size:28px;font-weight:700;color:var(--text-dark);margin-bottom:8px">Send Us a Message</h2>
+          <p style="color:var(--text-muted);font-size:14px;margin-bottom:32px">Fill out the form and we'll get back to you within 24 hours. For urgent medical matters, please call our emergency helpline.</p>
+
+          <form id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="contact-name">Full Name <span style="color:#e74c3c">*</span></label>
+                <input type="text" class="form-input" id="contact-name" placeholder="Your full name" autocomplete="name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-phone">Phone Number</label>
+                <input type="tel" class="form-input" id="contact-phone" placeholder="+91 XXXXX XXXXX" autocomplete="tel">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contact-email">Email Address <span style="color:#e74c3c">*</span></label>
+              <input type="email" class="form-input" id="contact-email" placeholder="your@email.com" autocomplete="email" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contact-dept">Department / Query Type</label>
+              <select class="form-select" id="contact-dept">
+                <option value="">— Select Department —</option>
+                <option>Appointment Enquiry</option>
+                <option>Medical Records Request</option>
+                <option>Billing & Insurance</option>
+                <option>International Patient Services</option>
+                <option>Health Packages</option>
+                <option>Feedback / Complaint</option>
+                <option>Career Opportunities</option>
+                <option>Media / Press</option>
+                <option>General Enquiry</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contact-message">Your Message <span style="color:#e74c3c">*</span></label>
+              <textarea class="form-textarea" id="contact-message" placeholder="Please describe your query in detail..." required></textarea>
+            </div>
+            <div style="margin-bottom:24px;display:flex;align-items:flex-start;gap:12px">
+              <input type="checkbox" id="contact-consent" style="margin-top:3px;width:18px;height:18px;accent-color:var(--accent);flex-shrink:0" required>
+              <label for="contact-consent" style="font-size:13px;color:var(--text-muted);line-height:1.5">I agree to the <a href="#" style="color:var(--accent)">Privacy Policy</a> and consent to MediVerse Hospital contacting me regarding my query.</label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg w-full" style="justify-content:center">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE FLOOR PLAN -->
+      <div style="margin-top:64px;margin-bottom:64px" class="animate-on-scroll">
+        <div class="section-header" style="text-align:left;margin-bottom:24px">
+          <div class="section-badge" style="background:rgba(0,212,200,0.1);color:var(--primary)"><i class="fa-solid fa-map-location-dot"></i> Hospital Navigation</div>
+          <h2 style="font-family:var(--font-heading);font-size:28px;color:var(--text-dark);margin-top:12px">Interactive <span class="text-accent">Floor Plan</span></h2>
+          <p style="color:var(--text-muted);font-size:14px;margin-top:6px">Find your way around our facilities with ease.</p>
+        </div>
+        
+        <div class="card" style="padding:0;overflow:hidden;border:1px solid var(--border-light)">
+          <div style="display:flex;border-bottom:1px solid var(--border-light)">
+            <button class="floor-tab active" data-floor="ground" style="flex:1;padding:16px;border:none;background:var(--bg-primary);font-weight:700;color:var(--accent);cursor:pointer;border-bottom:3px solid var(--accent)">Ground Floor</button>
+            <button class="floor-tab" data-floor="first" style="flex:1;padding:16px;border:none;background:var(--bg-card);font-weight:600;color:var(--text-muted);cursor:pointer;border-bottom:3px solid transparent">1st Floor</button>
+            <button class="floor-tab" data-floor="second" style="flex:1;padding:16px;border:none;background:var(--bg-card);font-weight:600;color:var(--text-muted);cursor:pointer;border-bottom:3px solid transparent">2nd Floor</button>
+          </div>
+          
+          <div style="padding:24px;background:#f8fafc;position:relative" id="floor-plan-container">
+            <!-- Ground Floor SVG -->
+            <svg id="fp-ground" viewBox="0 0 800 400" style="width:100%;height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.05))" class="floor-map active">
+              <rect x="50" y="50" width="700" height="300" fill="#fff" stroke="#cbd5e1" stroke-width="4" rx="8"/>
+              
+              <!-- Reception / Lobby -->
+              <rect x="350" y="250" width="100" height="100" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
+              <text x="400" y="305" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="14" fill="#0369a1">RECEPTION</text>
+              
+              <!-- Emergency -->
+              <rect x="50" y="50" width="200" height="150" fill="#fee2e2" stroke="#f87171" stroke-width="2" style="cursor:pointer" onclick="showToast('Emergency Dept','Operating 24/7 with dedicated trauma support','info')"/>
+              <text x="150" y="130" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="16" fill="#b91c1c">EMERGENCY (ER)</text>
+              
+              <!-- Pharmacy -->
+              <rect x="50" y="200" width="150" height="150" fill="#dcfce7" stroke="#4ade80" stroke-width="2"/>
+              <text x="125" y="280" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="14" fill="#15803d">PHARMACY</text>
+              
+              <!-- Radiology / Imaging -->
+              <rect x="550" y="50" width="200" height="150" fill="#f3e8ff" stroke="#c084fc" stroke-width="2"/>
+              <text x="650" y="130" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="14" fill="#7e22ce">RADIOLOGY (X-RAY/MRI)</text>
+              
+              <!-- Cafeteria -->
+              <rect x="600" y="250" width="150" height="100" fill="#fef9c3" stroke="#facc15" stroke-width="2"/>
+              <text x="675" y="305" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="14" fill="#a16207">CAFETERIA</text>
+              
+              <!-- Corridors -->
+              <path d="M250 120 L550 120 M200 280 L350 280 M450 280 L600 280 M400 200 L400 250" stroke="#cbd5e1" stroke-width="20" stroke-linecap="round"/>
+              <text x="400" y="125" text-anchor="middle" font-family="Arial" font-size="12" fill="#94a3b8">MAIN CORRIDOR</text>
+              
+              <!-- Entrance -->
+              <path d="M380 350 L420 350" stroke="#000" stroke-width="8"/>
+              <text x="400" y="375" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="12" fill="#0f172a">MAIN ENTRANCE ⬇️</text>
+            </svg>
+            
+            <!-- 1st Floor SVG -->
+            <svg id="fp-first" viewBox="0 0 800 400" style="width:100%;height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.05));display:none" class="floor-map">
+              <rect x="50" y="50" width="700" height="300" fill="#fff" stroke="#cbd5e1" stroke-width="4" rx="8"/>
+              <rect x="50" y="50" width="250" height="150" fill="#e0e7ff" stroke="#818cf8" stroke-width="2"/>
+              <text x="175" y="130" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="16" fill="#3730a3">OPD CLINICS</text>
+              <rect x="300" y="50" width="450" height="150" fill="#ffedd5" stroke="#fb923c" stroke-width="2"/>
+              <text x="525" y="130" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="16" fill="#c2410c">PEDIATRICS & MATERNITY</text>
+              <rect x="50" y="200" width="300" height="150" fill="#ccfbf1" stroke="#2dd4bf" stroke-width="2"/>
+              <text x="200" y="280" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="16" fill="#0f766e">BLOOD BANK & LABS</text>
+              <rect x="450" y="200" width="300" height="150" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+              <text x="600" y="280" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="16" fill="#334155">GENERAL WARD A</text>
+            </svg>
+            
+            <!-- 2nd Floor SVG -->
+            <svg id="fp-second" viewBox="0 0 800 400" style="width:100%;height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.05));display:none" class="floor-map">
+              <rect x="50" y="50" width="700" height="300" fill="#fff" stroke="#cbd5e1" stroke-width="4" rx="8"/>
+              <rect x="50" y="50" width="350" height="150" fill="#fee2e2" stroke="#f87171" stroke-width="2" style="cursor:pointer" onclick="showToast('ICU','Intensive Care Unit restricted access','warning')"/>
+              <text x="225" y="130" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="16" fill="#b91c1c">OPERATION THEATERS (OT)</text>
+              <rect x="400" y="50" width="350" height="150" fill="#fce7f3" stroke="#f472b6" stroke-width="2"/>
+              <text x="575" y="130" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="16" fill="#be185d">INTENSIVE CARE UNIT (ICU)</text>
+              <rect x="50" y="200" width="700" height="150" fill="#fef3c7" stroke="#fbbf24" stroke-width="2"/>
+              <text x="400" y="280" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="16" fill="#b45309">PRIVATE ROOMS & SUITES</text>
+            </svg>
+
+          </div>
+        </div>
+      </div>
+
+      <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          const tabs = document.querySelectorAll('.floor-tab');
+          const maps = document.querySelectorAll('.floor-map');
+          tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+              tabs.forEach(t => {
+                t.classList.remove('active');
+                t.style.background = 'var(--bg-card)';
+                t.style.color = 'var(--text-muted)';
+                t.style.borderBottomColor = 'transparent';
+              });
+              tab.classList.add('active');
+              tab.style.background = 'var(--bg-primary)';
+              tab.style.color = 'var(--accent)';
+              tab.style.borderBottomColor = 'var(--accent)';
+              
+              maps.forEach(m => m.style.display = 'none');
+              const activeMap = document.getElementById('fp-' + tab.dataset.floor);
+              if (activeMap) {
+                activeMap.style.display = 'block';
+                activeMap.style.animation = 'none';
+                activeMap.offsetHeight;
+                activeMap.style.animation = 'fadeInUp 0.4s ease forwards';
+              }
+            });
+          });
+        });
+      </script>
+
+      <!-- MAP -->
+      <div style="margin-top:64px" class="animate-on-scroll">
+        <div class="section-header" style="text-align:left;margin-bottom:24px">
+          <h2 style="font-family:var(--font-heading);font-size:28px;color:var(--text-dark)">Find Us</h2>
+          <p style="color:var(--text-muted);font-size:14px;margin-top:6px">Easily accessible from Delhi, Noida, and Gurgaon. Ample parking available.</p>
+        </div>
+        <div id="hospital-map" aria-label="Hospital location map"></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:24px">
+          <div class="card" style="padding:16px">
+            <div style="font-weight:700;color:var(--text-dark);margin-bottom:6px;font-size:14px">🚇 Metro</div>
+            <div style="font-size:13px;color:var(--text-muted)">Sector 18 Metro Station (Blue Line) — 5 min walk</div>
+          </div>
+          <div class="card" style="padding:16px">
+            <div style="font-weight:700;color:var(--text-dark);margin-bottom:6px;font-size:14px">🚌 Bus</div>
+            <div style="font-size:13px;color:var(--text-muted)">Multiple DTC routes stop at Sector 18 Bus Stand</div>
+          </div>
+          <div class="card" style="padding:16px">
+            <div style="font-weight:700;color:var(--text-dark);margin-bottom:6px;font-size:14px">🚗 BY Road</div>
+            <div style="font-size:13px;color:var(--text-muted)">Accessible via DND Flyway, NH-24, and NH-58</div>
+          </div>
+          <div class="card" style="padding:16px">
+            <div style="font-weight:700;color:var(--text-dark);margin-bottom:6px;font-size:14px">🅿️ Parking</div>
+            <div style="font-size:13px;color:var(--text-muted)">1,000+ parking spots. Free for patients. Valet available.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:16px;display:inline-flex">
+          <div class="logo-icon">🏥</div>
+          <div class="logo-text"><span class="logo-name">MediVerse</span><span class="logo-tagline">Hospital & Research</span></div>
+        </a>
+        <p class="footer-desc">World-class healthcare. Compassionate service. 24/7 support.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="specialties.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Specialties</a>
+          <a href="doctors.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Find a Doctor</a>
+          <a href="appointments.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Book Appointment</a>
+          <a href="patient-portal.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Patient Portal</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <a href="tel:+911800000000" class="footer-link"><i class="fa-solid fa-phone"></i> +91-1800-000-0000</a>
+          <a href="mailto:info@mediverse.in" class="footer-link"><i class="fa-solid fa-envelope"></i> info@mediverse.in</a>
+          <a href="#" class="footer-link"><i class="fa-solid fa-location-dot"></i> Sector 18, Noida, India</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Newsletter</div>
+        <p style="font-size:14px;color:rgba(255,255,255,0.55);margin-bottom:16px">Get health tips and hospital news.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault();showToast('Subscribed!','Thank you for subscribing!','success')">
+          <input type="email" class="newsletter-input" placeholder="Your email" aria-label="Newsletter email" required>
+          <button type="submit" class="newsletter-btn">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 MediVerse Hospital & Research. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#" class="footer-bottom-link">Privacy Policy</a>
+        <a href="#" class="footer-bottom-link">Terms of Service</a>
+        <a href="#" class="footer-bottom-link">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="fab-container">
+    <button id="whatsapp-btn" class="fab-btn fab-whatsapp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+    <button id="chat-fab" class="fab-btn fab-chat" aria-label="AI Chat"><i class="fa-solid fa-robot"></i></button>
+  </div>
+  <div class="chat-widget" id="chat-widget">
+    <div class="widget-header">
+      <div class="widget-avatar"><i class="fa-solid fa-robot"></i></div>
+      <div><div class="widget-title">MedBot AI</div><div class="widget-subtitle">Ask me anything</div></div>
+      <button class="widget-close" id="widget-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="widget-messages" id="widget-messages" role="log" aria-live="polite"></div>
+    <div class="widget-input-area">
+      <input type="text" class="widget-input" id="widget-input" placeholder="Type a message..." aria-label="Chat message">
+      <button class="widget-send" id="widget-send" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <div id="doctor-modal" class="modal-overlay"></div>
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initContactForm();
+      setTimeout(initMap, 500);
+    });
+  </script>
+</body>
+</html>

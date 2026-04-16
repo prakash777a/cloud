@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MediVerse Hospital Services — Comprehensive healthcare services including emergency care, diagnostics, robotic surgery, pharmacy, rehabilitation, and preventive medicine.">
+  <title>Hospital Services — MediVerse Hospital</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+  <div class="emergency-ticker">
+    <div class="ticker-label"><i class="fa-solid fa-triangle-exclamation"></i> EMERGENCY</div>
+    <div class="ticker-track">
+      <div class="ticker-inner">
+        <span class="ticker-item"><i class="fa-solid fa-phone"></i> 24/7 Emergency: +91-1800-000-0000</span>
+        <span class="ticker-item"><i class="fa-solid fa-heart-pulse"></i> Advanced Healthcare Services — Serving 2M+ Patients</span>
+        <span class="ticker-item"><i class="fa-solid fa-phone"></i> 24/7 Emergency: +91-1800-000-0000</span>
+        <span class="ticker-item"><i class="fa-solid fa-heart-pulse"></i> Advanced Healthcare Services — Serving 2M+ Patients</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar" role="navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">🏥</div>
+        <div class="logo-text"><span class="logo-name">MediVerse</span><span class="logo-tagline">Hospital & Research</span></div>
+      </a>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html" class="nav-link" id="nav-home">Home</a></li>
+        <li><a href="specialties.html" class="nav-link" id="nav-specialties">Specialties</a></li>
+        <li><a href="doctors.html" class="nav-link" id="nav-doctors">Doctors</a></li>
+        <li><a href="services.html" class="nav-link active" id="nav-services">Services</a></li>
+        <li><a href="ai-health.html" class="nav-link" id="nav-ai">AI Health</a></li>
+        <li><a href="appointments.html" class="nav-link" id="nav-appointments">Appointments</a></li>
+        <li><a href="patient-portal.html" class="nav-link" id="nav-portal">Patient Portal</a></li>
+        <li><a href="blog.html" class="nav-link" id="nav-blog">Blog</a></li>
+        <li><a href="contact.html" class="nav-link" id="nav-contact">Contact</a></li>
+        <li><a href="appointments.html" class="nav-link nav-cta" id="nav-book">Book Now</a></li>
+      </ul>
+      <div class="nav-controls">
+        <div class="font-size-controls">
+          <button class="font-btn" data-size="A">A</button>
+          <button class="font-btn active" data-size="A+">A+</button>
+          <button class="font-btn" data-size="A++">A++</button>
+        </div>
+        
+        <button class="nav-btn" id="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+      </div>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-hero-mesh"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">›</span><span>Services</span></div>
+      <h1 class="page-hero-title">Comprehensive <span style="background:var(--gradient-accent);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Healthcare Services</span></h1>
+      <p class="page-hero-desc">End-to-end medical care — from the moment you walk in to complete recovery and beyond.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner">
+      <div class="services-grid">
+        <div class="service-card animate-on-scroll" style="border-top:4px solid #e74c3c">
+          <div class="service-icon" style="background:rgba(231,76,60,0.1)">🚑</div>
+          <div class="service-title">Emergency & Trauma Care</div>
+          <div class="service-desc">Our Level-1 Trauma Centre operates 24/7 with dedicated trauma bays, rapid response teams, air ambulance support, and advanced life support capabilities.</div>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> &lt;4 min average ER response</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> 24/7 Trauma Surgeons on duty</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Air ambulance services</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Dedicated trauma ICU (20 beds)</div>
+          </div>
+        </div>
+        <div class="service-card animate-on-scroll animate-delay-1" style="border-top:4px solid var(--accent)">
+          <div class="service-icon" style="background:rgba(0,212,200,0.1)">🔬</div>
+          <div class="service-title">Advanced Diagnostics</div>
+          <div class="service-desc">State-of-the-art AI-assisted diagnostic facilities — from molecular diagnostics to whole genome sequencing. Same-day results for most tests.</div>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> 3T MRI & 256-slice CT</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> AI-powered radiology</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> PET-CT & SPECT imaging</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Genomic testing & precision medicine</div>
+          </div>
+        </div>
+        <div class="service-card animate-on-scroll animate-delay-2" style="border-top:4px solid #8b5cf6">
+          <div class="service-icon" style="background:rgba(139,92,246,0.1)">🤖</div>
+          <div class="service-title">Robotic Surgery</div>
+          <div class="service-desc">India's most advanced robotic surgery program using Da Vinci Xi Surgical System for precision interventions with minimal invasiveness.</div>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Da Vinci Xi & Sx Systems</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Minimal scarring, faster recovery</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Robotic joint replacement</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Prostatectomy & hysterectomy</div>
+          </div>
+        </div>
+        <div class="service-card animate-on-scroll animate-delay-3" style="border-top:4px solid #10b981">
+          <div class="service-icon" style="background:rgba(16,185,129,0.1)">💊</div>
+          <div class="service-title">Pharmacy & Lab Services</div>
+          <div class="service-desc">NABL-accredited laboratory and 24/7 in-house pharmacy with 5,000+ medicines, digital prescriptions, and home delivery services.</div>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> 24/7 pharmacy access</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Home medicine delivery</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> 500+ lab tests available</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Same-day report upload</div>
+          </div>
+        </div>
+        <div class="service-card animate-on-scroll animate-delay-4" style="border-top:4px solid #f59e0b">
+          <div class="service-icon" style="background:rgba(245,158,11,0.1)">🧘</div>
+          <div class="service-title">Rehabilitation & Physiotherapy</div>
+          <div class="service-desc">Comprehensive rehabilitation programs including physical therapy, occupational therapy, speech therapy, and post-surgical recovery programs.</div>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> In-patient & outpatient rehab</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Hydrotherapy pool</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Home physiotherapy</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Sports injury rehabilitation</div>
+          </div>
+        </div>
+        <div class="service-card animate-on-scroll animate-delay-5" style="border-top:4px solid #ec4899">
+          <div class="service-icon" style="background:rgba(236,72,153,0.1)">🩺</div>
+          <div class="service-title">Preventive Health Care</div>
+          <div class="service-desc">Comprehensive health packages, executive checkups, cancer screening programs, and wellness plans designed to keep you ahead of illness.</div>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Executive health packages</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Cancer screening programs</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Corporate wellness programs</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Vaccination & immunization</div>
+          </div>
+        </div>
+        <div class="service-card animate-on-scroll" style="border-top:4px solid #3498db">
+          <div class="service-icon" style="background:rgba(52,152,219,0.1)">🍼</div>
+          <div class="service-title">Maternity & Neonatology</div>
+          <div class="service-desc">Complete maternity care from conception to delivery with dedicated NICU, lactation support, and postpartum care programs.</div>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Level-3 NICU (30 beds)</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> High-risk pregnancy unit</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Natural & water birth options</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> IVF & fertility services</div>
+          </div>
+        </div>
+        <div class="service-card animate-on-scroll animate-delay-1" style="border-top:4px solid #e67e22">
+          <div class="service-icon" style="background:rgba(230,126,34,0.1)">🩸</div>
+          <div class="service-title">Blood Bank & Transfusion</div>
+          <div class="service-desc">NABH-accredited blood bank with component therapy, apheresis services, and blood disorders management.</div>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> 8 blood groups available</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Apheresis services</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Stem cell banking</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Platelet donation programs</div>
+          </div>
+        </div>
+        <div class="service-card animate-on-scroll animate-delay-2" style="border-top:4px solid #27ae60">
+          <div class="service-icon" style="background:rgba(39,174,96,0.1)">🌿</div>
+          <div class="service-title">Integrative Medicine</div>
+          <div class="service-desc">Combining modern medicine with Ayurveda, Yoga therapy, Naturopathy, and acupuncture for holistic patient care.</div>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Ayurvedic consultations</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Yoga & meditation programs</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Nutritional counseling</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Acupuncture & naturopathy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANALYTICS DASHBOARD -->
+  <section class="section" style="background:var(--bg-card);border-top:1px solid var(--border-light)">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-badge animate-on-scroll"><i class="fa-solid fa-chart-bar"></i> Performance</div>
+        <h2 class="section-title animate-on-scroll animate-delay-1">Service <span class="text-accent">Analytics</span></h2>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px" class="animate-on-scroll">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">Patient Volume by Month</div>
+            <span style="font-size:13px;color:var(--text-muted)">2024</span>
+          </div>
+          <canvas id="visitor-chart" height="100" aria-label="Patient volume chart"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">Department Utilization</div>
+          </div>
+          <canvas id="dept-chart" aria-label="Department chart"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:16px;display:inline-flex">
+          <div class="logo-icon">🏥</div>
+          <div class="logo-text"><span class="logo-name">MediVerse</span><span class="logo-tagline">Hospital & Research</span></div>
+        </a>
+        <p class="footer-desc">Comprehensive healthcare services for every medical need.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="specialties.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Specialties</a>
+          <a href="doctors.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Find a Doctor</a>
+          <a href="appointments.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Book Appointment</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <a href="tel:+911800000000" class="footer-link"><i class="fa-solid fa-phone"></i> +91-1800-000-0000</a>
+          <a href="mailto:info@mediverse.in" class="footer-link"><i class="fa-solid fa-envelope"></i> info@mediverse.in</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copy">© 2024 MediVerse Hospital. All rights reserved.</p></div>
+  </footer>
+
+  <div class="fab-container">
+    <button id="whatsapp-btn" class="fab-btn fab-whatsapp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+    <button id="chat-fab" class="fab-btn fab-chat" aria-label="AI Chat"><i class="fa-solid fa-robot"></i></button>
+  </div>
+  <div class="chat-widget" id="chat-widget">
+    <div class="widget-header">
+      <div class="widget-avatar"><i class="fa-solid fa-robot"></i></div>
+      <div><div class="widget-title">MedBot AI</div><div class="widget-subtitle">Ask me anything</div></div>
+      <button class="widget-close" id="widget-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="widget-messages" id="widget-messages" role="log" aria-live="polite"></div>
+    <div class="widget-input-area">
+      <input type="text" class="widget-input" id="widget-input" placeholder="Type a message..." aria-label="Chat message">
+      <button class="widget-send" id="widget-send" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <div id="doctor-modal" class="modal-overlay"></div>
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => { initCharts(); });</script>
+</body>
+</html>

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MediVerse AI Health — Symptom checker, personalized diet planner, and AI-powered health tips powered by Gemini AI.">
+  <title>AI Health Assistant — MediVerse Hospital</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .ai-tabs { display:flex; gap:4px; background:var(--bg-primary); padding:6px; border-radius:var(--radius-full); margin-bottom:48px; border:1px solid var(--border-light); width:fit-content; }
+    .ai-tab-btn { padding:12px 28px; border-radius:var(--radius-full); font-size:14px; font-weight:600; color:var(--text-muted); cursor:pointer; border:none; background:none; transition:all var(--transition-fast); font-family:var(--font-body); }
+    .ai-tab-btn.active { background:var(--gradient-accent); color:var(--primary); box-shadow:0 2px 12px var(--accent-glow); }
+    .ai-panel { display:none; } .ai-panel.active { display:block; animation:fadeInUp 0.4s ease; }
+    .ai-feature-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
+    .ai-input-section { background:var(--bg-card); border:1px solid var(--border-light); border-radius:var(--radius-xl); padding:40px; box-shadow:var(--shadow-soft); }
+    .ai-result-section { min-height:200px; }
+    @media (max-width:768px) { .ai-feature-grid { grid-template-columns:1fr; } .ai-tabs { flex-wrap:wrap; border-radius:var(--radius-lg); } }
+    .pulse-ring { display:inline-block; width:12px; height:12px; position:relative; }
+    .pulse-ring::before { content:''; position:absolute; inset:0; border-radius:50%; background:#2ecc71; animation:pulse-ring 1.5s ease infinite; }
+    @keyframes pulse-ring { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.5);opacity:0.4} }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+
+  <div class="emergency-ticker">
+    <div class="ticker-label"><i class="fa-solid fa-triangle-exclamation"></i> EMERGENCY</div>
+    <div class="ticker-track">
+      <div class="ticker-inner">
+        <span class="ticker-item"><i class="fa-solid fa-phone"></i> 24/7 Emergency: +91-1800-000-0000</span>
+        <span class="ticker-item"><i class="fa-solid fa-robot"></i> AI Health Features are for informational purposes only — always consult a doctor</span>
+        <span class="ticker-item"><i class="fa-solid fa-phone"></i> 24/7 Emergency: +91-1800-000-0000</span>
+        <span class="ticker-item"><i class="fa-solid fa-robot"></i> AI Health Features are for informational purposes only — always consult a doctor</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar" role="navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">🏥</div>
+        <div class="logo-text"><span class="logo-name">MediVerse</span><span class="logo-tagline">Hospital & Research</span></div>
+      </a>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html" class="nav-link" id="nav-home">Home</a></li>
+        <li><a href="specialties.html" class="nav-link" id="nav-specialties">Specialties</a></li>
+        <li><a href="doctors.html" class="nav-link" id="nav-doctors">Doctors</a></li>
+        <li><a href="services.html" class="nav-link" id="nav-services">Services</a></li>
+        <li><a href="ai-health.html" class="nav-link active" id="nav-ai">AI Health</a></li>
+        <li><a href="appointments.html" class="nav-link" id="nav-appointments">Appointments</a></li>
+        <li><a href="patient-portal.html" class="nav-link" id="nav-portal">Patient Portal</a></li>
+        <li><a href="blog.html" class="nav-link" id="nav-blog">Blog</a></li>
+        <li><a href="contact.html" class="nav-link" id="nav-contact">Contact</a></li>
+        <li><a href="appointments.html" class="nav-link nav-cta" id="nav-book">Book Now</a></li>
+      </ul>
+      <div class="nav-controls">
+        <div class="font-size-controls">
+          <button class="font-btn" data-size="A">A</button>
+          <button class="font-btn active" data-size="A+">A+</button>
+          <button class="font-btn" data-size="A++">A++</button>
+        </div>
+        
+        <button class="nav-btn" id="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+      </div>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-hero-mesh"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>AI Health</span>
+      </div>
+      <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(0,212,200,0.15);border:1px solid rgba(0,212,200,0.3);padding:8px 16px;border-radius:99px;color:var(--accent);font-size:13px;font-weight:600;margin-bottom:16px">
+        <span class="pulse-ring"></span>
+        Powered by Google Gemini AI
+      </div>
+      <h1 class="page-hero-title">AI <span style="background:var(--gradient-accent);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Health Assistant</span></h1>
+      <p class="page-hero-desc">Get AI-powered health insights, symptom analysis, personalized diet plans, and wellness tips — powered by Google Gemini.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner">
+      <!-- Disclaimer -->
+      <div style="background:rgba(243,156,18,0.08);border:1px solid rgba(243,156,18,0.3);border-radius:var(--radius-lg);padding:20px 28px;margin-bottom:48px;display:flex;align-items:flex-start;gap:16px" class="animate-on-scroll">
+        <i class="fa-solid fa-triangle-exclamation" style="color:#f39c12;font-size:20px;margin-top:2px;flex-shrink:0"></i>
+        <div>
+          <strong style="color:#b7770d;display:block;margin-bottom:4px">Medical Disclaimer</strong>
+          <span style="font-size:14px;color:#b7770d">This AI tool provides general health information only and is NOT a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of a qualified healthcare provider with any questions you may have.</span>
+        </div>
+      </div>
+
+      <!-- AI TABS -->
+      <div class="ai-tabs animate-on-scroll" role="tablist">
+        <button class="ai-tab-btn active" data-panel="symptom-checker" role="tab" aria-selected="true">🔍 Symptom Checker</button>
+        <button class="ai-tab-btn" data-panel="diet-planner" role="tab">🥗 Diet Planner</button>
+        <button class="ai-tab-btn" data-panel="health-tips" role="tab">💡 Health Tips</button>
+        <button class="ai-tab-btn" data-panel="ai-chat" role="tab">💬 AI Chat</button>
+        <button class="ai-tab-btn" data-panel="mental-health" role="tab">🧘 Mental Health</button>
+        <button class="ai-tab-btn" data-panel="ai-vision" role="tab">📸 Report Analyzer</button>
+      </div>
+
+      <!-- SYMPTOM CHECKER -->
+      <div class="ai-panel active" id="panel-symptom-checker">
+        <div class="ai-feature-grid">
+          <div class="ai-input-section animate-on-scroll">
+            <h2 style="font-family:var(--font-heading);font-size:24px;color:var(--text-dark);margin-bottom:8px">🔍 Symptom Checker</h2>
+            <p style="color:var(--text-muted);font-size:14px;margin-bottom:28px">Describe your symptoms and get AI-powered analysis with possible conditions and recommended actions.</p>
+
+            <form id="symptom-form">
+              <div class="form-group">
+                <label class="form-label" for="symptoms-input">Describe Your Symptoms <span style="color:#e74c3c">*</span></label>
+                <textarea class="form-textarea" id="symptoms-input" placeholder="E.g., I have a severe headache on the right side, nausea, and sensitivity to light for the past 2 days..." style="min-height:140px" required></textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="patient-age">Age</label>
+                  <input type="number" class="form-input" id="patient-age" placeholder="e.g., 35" min="1" max="120">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="patient-gender">Gender</label>
+                  <select class="form-select" id="patient-gender">
+                    <option value="">Select</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Symptom Duration</label>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+                  <button type="button" class="filter-chip" onclick="selectDuration(this,'< 24 hours')">Today</button>
+                  <button type="button" class="filter-chip" onclick="selectDuration(this,'2-3 days')">2-3 days</button>
+                  <button type="button" class="filter-chip" onclick="selectDuration(this,'1 week')">1 week</button>
+                  <button type="button" class="filter-chip" onclick="selectDuration(this,'> 1 week')">1+ week</button>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary w-full" style="justify-content:center">
+                <i class="fa-solid fa-brain"></i> Analyze Symptoms with AI
+              </button>
+            </form>
+          </div>
+
+          <div class="ai-result-section animate-on-scroll animate-delay-1">
+            <div id="symptom-result" style="min-height:200px">
+              <div style="text-align:center;padding:60px 20px;background:var(--bg-card);border:2px dashed var(--border-light);border-radius:var(--radius-xl)">
+                <div style="font-size:60px;margin-bottom:16px">🤖</div>
+                <h3 style="font-family:var(--font-heading);color:var(--text-dark);margin-bottom:8px">AI Ready</h3>
+                <p style="color:var(--text-muted);font-size:14px">Describe your symptoms and click "Analyze" to get started.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIET PLANNER -->
+      <div class="ai-panel" id="panel-diet-planner">
+        <div class="ai-feature-grid">
+          <div class="ai-input-section animate-on-scroll">
+            <h2 style="font-family:var(--font-heading);font-size:24px;color:var(--text-dark);margin-bottom:8px">🥗 Personalized Diet Planner</h2>
+            <p style="color:var(--text-muted);font-size:14px;margin-bottom:28px">Get a 7-day personalized diet plan based on your health condition and goals.</p>
+
+            <form id="diet-form">
+              <div class="form-group">
+                <label class="form-label" for="health-condition">Health Condition</label>
+                <select class="form-select" id="health-condition">
+                  <option value="General health">General Health / Wellness</option>
+                  <option value="Type 2 Diabetes">Type 2 Diabetes</option>
+                  <option value="Hypertension">Hypertension (High BP)</option>
+                  <option value="High Cholesterol">High Cholesterol</option>
+                  <option value="Heart disease">Heart Disease</option>
+                  <option value="Obesity">Obesity / Weight Management</option>
+                  <option value="Thyroid disorder">Thyroid Disorder</option>
+                  <option value="Kidney disease">Kidney Disease</option>
+                  <option value="Celiac disease">Celiac / Gluten Intolerance</option>
+                  <option value="PCOS">PCOS</option>
+                  <option value="Pregnancy">Pregnancy / Lactation</option>
+                  <option value="Cancer recovery">Cancer Recovery</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="diet-goal">Primary Goal</label>
+                <select class="form-select" id="diet-goal">
+                  <option value="Balanced nutrition">Balanced Nutrition</option>
+                  <option value="Weight loss">Weight Loss</option>
+                  <option value="Weight gain">Weight Gain</option>
+                  <option value="Muscle building">Muscle Building</option>
+                  <option value="Disease management">Disease Management</option>
+                  <option value="Immune boosting">Immune Boosting</option>
+                  <option value="Anti-inflammatory">Anti-inflammatory</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dietary-restrictions">Dietary Restrictions</label>
+                <input type="text" class="form-input" id="dietary-restrictions" placeholder="E.g., vegetarian, no nuts, lactose intolerant...">
+              </div>
+              <button type="submit" class="btn btn-primary w-full" style="justify-content:center">
+                <i class="fa-solid fa-utensils"></i> Generate Diet Plan
+              </button>
+            </form>
+          </div>
+
+          <div class="ai-result-section animate-on-scroll animate-delay-1">
+            <div id="diet-result">
+              <div style="text-align:center;padding:60px 20px;background:var(--bg-card);border:2px dashed var(--border-light);border-radius:var(--radius-xl)">
+                <div style="font-size:60px;margin-bottom:16px">🥗</div>
+                <h3 style="font-family:var(--font-heading);color:var(--text-dark);margin-bottom:8px">Diet Plan Ready</h3>
+                <p style="color:var(--text-muted);font-size:14px">Fill in your details and click "Generate" for your personalized 7-day plan.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HEALTH TIPS -->
+      <div class="ai-panel" id="panel-health-tips">
+        <div class="section-header" style="text-align:left;margin-bottom:32px">
+          <h2 style="font-family:var(--font-heading);font-size:28px;color:var(--text-dark)">💡 AI Health Tips Generator</h2>
+          <p style="color:var(--text-muted);font-size:15px;margin-top:8px">Get evidence-based health tips tailored to your chosen topic.</p>
+        </div>
+
+        <div style="display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap;margin-bottom:32px" class="animate-on-scroll">
+          <div style="flex:1;min-width:200px">
+            <label class="form-label" for="tips-category">Choose Health Topic</label>
+            <select class="form-select" id="tips-category">
+              <option value="heart health">Heart Health</option>
+              <option value="diabetes management">Diabetes Management</option>
+              <option value="mental wellness">Mental Wellness</option>
+              <option value="weight management">Weight Management</option>
+              <option value="sleep improvement">Sleep Improvement</option>
+              <option value="immunity boosting">Immunity Boosting</option>
+              <option value="stress reduction">Stress Reduction</option>
+              <option value="bone and joint health">Bone & Joint Health</option>
+              <option value="skin care">Skin Care</option>
+              <option value="eye health">Eye Health</option>
+              <option value="digestive health">Digestive Health</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="generate-tips-btn">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Tips
+          </button>
+        </div>
+
+        <div id="tips-result" class="animate-on-scroll animate-delay-1">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px">
+            <div class="card" style="border-left:4px solid var(--accent)">
+              <div style="font-size:28px;margin-bottom:12px">💧</div>
+              <div style="font-weight:700;margin-bottom:8px;color:var(--text-dark)">Stay Hydrated</div>
+              <div style="font-size:14px;color:var(--text-muted)">Drink 8 glasses of water daily. Proper hydration improves digestion, skin health, and energy levels.</div>
+            </div>
+            <div class="card" style="border-left:4px solid #8b5cf6">
+              <div style="font-size:28px;margin-bottom:12px">🏃</div>
+              <div style="font-weight:700;margin-bottom:8px;color:var(--text-dark)">Move Daily</div>
+              <div style="font-size:14px;color:var(--text-muted)">30 minutes of moderate exercise daily reduces risk of chronic diseases by up to 30%.</div>
+            </div>
+            <div class="card" style="border-left:4px solid #10b981">
+              <div style="font-size:28px;margin-bottom:12px">😴</div>
+              <div style="font-weight:700;margin-bottom:8px;color:var(--text-dark)">Sleep Well</div>
+              <div style="font-size:14px;color:var(--text-muted)">7-9 hours of quality sleep improves memory, immunity, and mental health significantly.</div>
+            </div>
+            <div class="card" style="border-left:4px solid #f59e0b">
+              <div style="font-size:28px;margin-bottom:12px">🧘</div>
+              <div style="font-weight:700;margin-bottom:8px;color:var(--text-dark)">Manage Stress</div>
+              <div style="font-size:14px;color:var(--text-muted)">Practice mindfulness or deep breathing. Chronic stress raises cortisol and harms your heart.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI CHAT -->
+      <div class="ai-panel" id="panel-ai-chat">
+        <div style="max-width:800px;margin:0 auto">
+          <div class="ai-chat-container animate-on-scroll">
+            <div class="chat-header">
+              <div class="chat-bot-avatar">🤖</div>
+              <div>
+                <div class="chat-bot-name">MedBot — AI Health Assistant</div>
+                <div class="chat-bot-status">
+                  <span class="chat-online-dot"></span>
+                  Online · Powered by Gemini AI
+                </div>
+              </div>
+            </div>
+            <div class="chat-messages" id="ai-chat-messages" role="log" aria-live="polite">
+              <div class="chat-msg bot">
+                <div class="chat-msg-avatar"><i class="fa-solid fa-robot"></i></div>
+                <div class="chat-msg-bubble">Hello! 👋 I'm MedBot, your AI health assistant powered by Gemini. Ask me any health question and I'll provide helpful information. Remember, always consult a real doctor for medical decisions!</div>
+              </div>
+            </div>
+            <div class="chat-input-area">
+              <input type="text" class="chat-input" id="ai-chat-input" placeholder="Ask a health question... (e.g., 'What causes migraines?')" aria-label="Health question">
+              <button class="chat-send-btn" id="ai-chat-send" aria-label="Send question"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:24px" class="animate-on-scroll animate-delay-1">
+            <button class="filter-chip" onclick="askPreset('What are the early signs of diabetes?')" style="text-align:left;height:auto;padding:12px 16px;border-radius:var(--radius-md)">Early signs of diabetes?</button>
+            <button class="filter-chip" onclick="askPreset('How can I lower my blood pressure naturally?')" style="text-align:left;height:auto;padding:12px 16px;border-radius:var(--radius-md)">Lower BP naturally?</button>
+            <button class="filter-chip" onclick="askPreset('What is the best diet for weight loss?')" style="text-align:left;height:auto;padding:12px 16px;border-radius:var(--radius-md)">Best diet for weight loss?</button>
+            <button class="filter-chip" onclick="askPreset('How to improve sleep quality?')" style="text-align:left;height:auto;padding:12px 16px;border-radius:var(--radius-md)">Improve sleep quality?</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI VISION -->
+      <div class="ai-panel" id="panel-ai-vision">
+        <div class="ai-feature-grid">
+          <div class="ai-input-section animate-on-scroll">
+            <h2 style="font-family:var(--font-heading);font-size:24px;color:var(--text-dark);margin-bottom:8px">📸 AI Report & Skin Analyzer</h2>
+            <p style="color:var(--text-muted);font-size:14px;margin-bottom:28px">Upload a medical report, prescription, or skin photo for instant AI analysis using Gemini Vision.</p>
+            
+            <div id="vision-upload-zone" style="border:2px dashed var(--accent);border-radius:var(--radius-lg);padding:40px 20px;text-align:center;background:rgba(0,212,200,0.05);cursor:pointer;transition:all var(--transition-fast)" onclick="document.getElementById('vision-file-input').click()">
+              <div style="font-size:40px;color:var(--accent);margin-bottom:12px"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+              <div style="font-weight:600;color:var(--text-dark);margin-bottom:8px">Click or Drag & Drop File Here</div>
+              <div style="font-size:13px;color:var(--text-muted)">Supports JPG, PNG, PDF (Max 5MB)</div>
+              <input type="file" id="vision-file-input" style="display:none" accept="image/*,.pdf" onchange="handleVisionUpload(this)">
+            </div>
+            
+            <div id="vision-preview" style="display:none;margin-top:20px;text-align:center">
+              <div style="position:relative;display:inline-block">
+                <img id="vision-img-preview" src="" alt="Preview" style="max-width:100%;max-height:200px;border-radius:var(--radius-md);border:1px solid var(--border-light)">
+                <button onclick="clearVisionUpload(event)" style="position:absolute;top:-10px;right:-10px;background:var(--danger);color:white;border:none;width:24px;height:24px;border-radius:50%;cursor:pointer"><i class="fa-solid fa-times"></i></button>
+              </div>
+              <div style="margin-top:16px">
+                <button class="btn btn-primary w-full" style="justify-content:center" onclick="analyzeVisionImage()">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Analyze with Gemini Vision
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="ai-result-section animate-on-scroll animate-delay-1">
+            <div id="vision-result" style="min-height:200px">
+              <div style="text-align:center;padding:60px 20px;background:var(--bg-card);border:2px dashed var(--border-light);border-radius:var(--radius-xl)">
+                <div style="font-size:60px;margin-bottom:16px">👁️</div>
+                <h3 style="font-family:var(--font-heading);color:var(--text-dark);margin-bottom:8px">Vision Ready</h3>
+                <p style="color:var(--text-muted);font-size:14px">Upload a file to get an AI-powered summary and insights.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MENTAL HEALTH -->
+      <div class="ai-panel" id="panel-mental-health">
+        <div style="max-width:900px;margin:0 auto">
+          <div class="section-header" style="text-align:left;margin-bottom:40px">
+            <h2 style="font-family:var(--font-heading);font-size:28px;color:var(--text-dark)">🧘 Mental Health Tracker</h2>
+            <p style="color:var(--text-muted);font-size:15px;margin-top:8px">Track your daily mood, manage stress, and access mental wellness resources.</p>
+          </div>
+
+          <!-- Mood Tracker -->
+          <div class="card animate-on-scroll" style="margin-bottom:28px">
+            <h3 style="font-weight:700;font-size:18px;color:var(--text-dark);margin-bottom:8px">How are you feeling today?</h3>
+            <p style="font-size:14px;color:var(--text-muted);margin-bottom:24px">Log your mood to track your mental wellness journey.</p>
+            <div class="mood-tracker" role="group" aria-label="Mood selection">
+              <button class="mood-btn" data-mood="Excellent" aria-label="Excellent mood">
+                <span class="mood-emoji">😄</span>
+                <span class="mood-label">Excellent</span>
+              </button>
+              <button class="mood-btn" data-mood="Good" aria-label="Good mood">
+                <span class="mood-emoji">🙂</span>
+                <span class="mood-label">Good</span>
+              </button>
+              <button class="mood-btn" data-mood="Okay" aria-label="Okay mood">
+                <span class="mood-emoji">😐</span>
+                <span class="mood-label">Okay</span>
+              </button>
+              <button class="mood-btn" data-mood="Low" aria-label="Low mood">
+                <span class="mood-emoji">😟</span>
+                <span class="mood-label">Low</span>
+              </button>
+              <button class="mood-btn" data-mood="Terrible" aria-label="Terrible mood">
+                <span class="mood-emoji">😢</span>
+                <span class="mood-label">Terrible</span>
+              </button>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px" class="animate-on-scroll animate-delay-1">
+            <div class="card">
+              <h4 style="font-weight:700;margin-bottom:16px;color:var(--text-dark)">Recent Mood Log</h4>
+              <div id="mood-history" style="display:flex;flex-direction:column;gap:10px"></div>
+            </div>
+            <div class="card">
+              <h4 style="font-weight:700;margin-bottom:16px;color:var(--text-dark)">Mental Wellness Resources</h4>
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <a href="appointments.html" style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-primary);border-radius:var(--radius-md);border:1px solid var(--border-light);text-decoration:none;transition:all var(--transition-fast)" class="resource-link">
+                  <span style="font-size:24px">🧠</span>
+                  <div><div style="font-weight:600;color:var(--text-dark);font-size:14px">Talk to a Psychiatrist</div><div style="font-size:12px;color:var(--text-muted)">Book confidential consultation</div></div>
+                </a>
+                <a href="#" style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-primary);border-radius:var(--radius-md);border:1px solid var(--border-light);text-decoration:none;transition:all var(--transition-fast)" class="resource-link">
+                  <span style="font-size:24px">🧘</span>
+                  <div><div style="font-weight:600;color:var(--text-dark);font-size:14px">Meditation Center</div><div style="font-size:12px;color:var(--text-muted)">Guided programs available</div></div>
+                </a>
+                <a href="tel:iCall" style="display:flex;align-items:center;gap:12px;padding:12px;background:rgba(231,76,60,0.06);border-radius:var(--radius-md);border:1px solid rgba(231,76,60,0.2);text-decoration:none" class="resource-link">
+                  <span style="font-size:24px">📞</span>
+                  <div><div style="font-weight:600;color:#c0392b;font-size:14px">iCall Helpline: 9152987821</div><div style="font-size:12px;color:#c0392b">24/7 mental health support</div></div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stress Relief Tips -->
+          <div class="card animate-on-scroll animate-delay-2" style="margin-top:24px">
+            <h4 style="font-weight:700;margin-bottom:20px;color:var(--text-dark)">Quick Stress Relief Techniques</h4>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px">
+              <div style="text-align:center;padding:20px;background:var(--bg-primary);border-radius:var(--radius-md);border:1px solid var(--border-light)">
+                <div style="font-size:36px;margin-bottom:8px">🫁</div>
+                <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px">4-7-8 Breathing</div>
+                <div style="font-size:13px;color:var(--text-muted)">Inhale 4s, hold 7s, exhale 8s. Repeat 4x.</div>
+              </div>
+              <div style="text-align:center;padding:20px;background:var(--bg-primary);border-radius:var(--radius-md);border:1px solid var(--border-light)">
+                <div style="font-size:36px;margin-bottom:8px">🚶</div>
+                <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px">5-Minute Walk</div>
+                <div style="font-size:13px;color:var(--text-muted)">Step outside for fresh air and movement.</div>
+              </div>
+              <div style="text-align:center;padding:20px;background:var(--bg-primary);border-radius:var(--radius-md);border:1px solid var(--border-light)">
+                <div style="font-size:36px;margin-bottom:8px">✍️</div>
+                <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px">Journaling</div>
+                <div style="font-size:13px;color:var(--text-muted)">Write 3 things you're grateful for today.</div>
+              </div>
+              <div style="text-align:center;padding:20px;background:var(--bg-primary);border-radius:var(--radius-md);border:1px solid var(--border-light)">
+                <div style="font-size:36px;margin-bottom:8px">🎵</div>
+                <div style="font-weight:600;color:var(--text-dark);margin-bottom:4px">Music Therapy</div>
+                <div style="font-size:13px;color:var(--text-muted)">Listen to calm music for 10 minutes.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:16px;display:inline-flex">
+          <div class="logo-icon">🏥</div>
+          <div class="logo-text"><span class="logo-name">MediVerse</span><span class="logo-tagline">Hospital & Research</span></div>
+        </a>
+        <p class="footer-desc">AI-powered health tools to guide your wellness journey.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="appointments.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Book Appointment</a>
+          <a href="doctors.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Find a Doctor</a>
+          <a href="patient-portal.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Patient Portal</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <a href="tel:+911800000000" class="footer-link"><i class="fa-solid fa-phone"></i> +91-1800-000-0000</a>
+          <a href="mailto:info@mediverse.in" class="footer-link"><i class="fa-solid fa-envelope"></i> info@mediverse.in</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 MediVerse Hospital. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="fab-container">
+    <button id="whatsapp-btn" class="fab-btn fab-whatsapp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+    <button id="chat-fab" class="fab-btn fab-chat" aria-label="AI Chat"><i class="fa-solid fa-robot"></i></button>
+  </div>
+  <div class="chat-widget" id="chat-widget">
+    <div class="widget-header">
+      <div class="widget-avatar"><i class="fa-solid fa-robot"></i></div>
+      <div><div class="widget-title">MedBot AI</div><div class="widget-subtitle">Ask me anything</div></div>
+      <button class="widget-close" id="widget-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="widget-messages" id="widget-messages" role="log" aria-live="polite"></div>
+    <div class="widget-input-area">
+      <input type="text" class="widget-input" id="widget-input" placeholder="Type a message..." aria-label="Chat message">
+      <button class="widget-send" id="widget-send" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <div id="doctor-modal" class="modal-overlay"></div>
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initAIHealthPage();
+      initMentalHealthTracker();
+
+      // AI tabs
+      document.querySelectorAll('.ai-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.ai-tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+          document.querySelectorAll('.ai-panel').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected','true');
+          document.getElementById('panel-' + btn.dataset.panel)?.classList.add('active');
+        });
+      });
+    });
+
+    function selectDuration(btn, val) {
+      document.querySelectorAll('button[onclick^="selectDuration"]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      window._duration = val;
+    }
+
+    function askPreset(q) {
+      const input = document.getElementById('ai-chat-input');
+      if (input) { input.value = q; document.getElementById('ai-chat-send')?.click(); }
+    }
+  </script>
+</body>
+</html>

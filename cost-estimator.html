@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MediVerse Surgery Cost Estimator — Get instant, transparent estimates for medical procedures.">
+  <title>Smart Surgery Cost Estimator — MediVerse Hospital</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+
+  <div class="emergency-ticker">
+    <div class="ticker-label"><i class="fa-solid fa-triangle-exclamation"></i> EMERGENCY</div>
+    <div class="ticker-track">
+      <div class="ticker-inner">
+        <span class="ticker-item"><i class="fa-solid fa-phone"></i> 24/7 Emergency: +91-1800-000-0000</span>
+        <span class="ticker-item"><i class="fa-solid fa-calculator"></i> Transparent Pricing & Estimates</span>
+        <span class="ticker-item"><i class="fa-solid fa-phone"></i> 24/7 Emergency: +91-1800-000-0000</span>
+        <span class="ticker-item"><i class="fa-solid fa-calculator"></i> Transparent Pricing & Estimates</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar" role="navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">🏥</div>
+        <div class="logo-text"><span class="logo-name">MediVerse</span><span class="logo-tagline">Hospital & Research</span></div>
+      </a>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html" class="nav-link" id="nav-home">Home</a></li>
+        <li><a href="specialties.html" class="nav-link" id="nav-specialties">Specialties</a></li>
+        <li><a href="doctors.html" class="nav-link" id="nav-doctors">Doctors</a></li>
+        <li><a href="services.html" class="nav-link" id="nav-services">Services</a></li>
+        <li><a href="ai-health.html" class="nav-link" id="nav-ai">AI Health</a></li>
+        <li><a href="appointments.html" class="nav-link" id="nav-appointments">Appointments</a></li>
+        <li><a href="patient-portal.html" class="nav-link" id="nav-portal">Patient Portal</a></li>
+        <li><a href="blog.html" class="nav-link" id="nav-blog">Blog</a></li>
+        <li><a href="contact.html" class="nav-link" id="nav-contact">Contact</a></li>
+        <li><a href="appointments.html" class="nav-link nav-cta" id="nav-book">Book Now</a></li>
+      </ul>
+      <div class="nav-controls">
+        <div class="font-size-controls">
+          <button class="font-btn" data-size="A">A</button>
+          <button class="font-btn active" data-size="A+">A+</button>
+          <button class="font-btn" data-size="A++">A++</button>
+        </div>
+        <button class="nav-btn" id="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+      </div>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-hero-mesh"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>Cost Estimator</span>
+      </div>
+      <h1 class="page-hero-title">Surgery Cost <span style="background:var(--gradient-accent);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Estimator</span></h1>
+      <p class="page-hero-desc">Get an instant, transparent estimate for various procedures and download a detailed breakdown PDF.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner" style="max-width:800px;margin:0 auto">
+      <div class="card animate-on-scroll">
+        <div style="display:flex;align-items:center;margin-bottom:24px;border-bottom:1px solid var(--border-light);padding-bottom:16px">
+          <i class="fa-solid fa-calculator" style="color:var(--accent);font-size:24px;margin-right:12px"></i>
+          <h2 style="font-family:var(--font-heading);font-size:24px;color:var(--text-dark);margin:0">Estimate Calculator</h2>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" style="font-weight:700">Select Procedure</label>
+          <select id="procedure-select" class="form-select" onchange="calculateEstimate()" style="padding:16px;font-size:16px">
+            <option value="none" selected disabled>-- Choose a Procedure --</option>
+            <option value="cabg">Coronary Artery Bypass Grafting (CABG)</option>
+            <option value="knee">Total Knee Replacement (Unilateral)</option>
+            <option value="cataract">Cataract Surgery (Phacoemulsification)</option>
+            <option value="gallbladder">Laparoscopic Cholecystectomy (Gallbladder)</option>
+            <option value="maternity">Normal Delivery (Maternity)</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-top:24px">
+          <label class="form-label" style="font-weight:700">Select Room Type</label>
+          <select id="room-select" class="form-select" onchange="calculateEstimate()" style="padding:16px;font-size:16px">
+            <option value="general">General Ward (4 Beds)</option>
+            <option value="twin">Twin Sharing</option>
+            <option value="private" selected>Single Private Room</option>
+            <option value="suite">Deluxe Suite</option>
+          </select>
+        </div>
+        
+        <div class="form-group" style="margin-top:24px;display:flex;align-items:center;gap:12px;padding:16px;background:rgba(0,212,200,0.05);border-radius:var(--radius-md);border:1px solid rgba(0,212,200,0.2)">
+          <input type="checkbox" id="insurance-check" onchange="calculateEstimate()" style="width:20px;height:20px;cursor:pointer">
+          <label for="insurance-check" style="color:var(--text-dark);font-weight:600;cursor:pointer;font-size:16px">I have Health Insurance (TPA/Corporate)</label>
+        </div>
+
+      </div>
+
+      <div id="estimate-result" class="card animate-on-scroll" style="margin-top:32px;display:none;padding:0;overflow:hidden">
+        <!-- PDF Content Area -->
+        <div id="pdf-content" style="padding:40px;background:#fff">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #e2e8f0;padding-bottom:20px;margin-bottom:30px">
+            <div style="display:flex;align-items:center;gap:16px">
+              <div style="font-size:40px">🏥</div>
+              <div>
+                <div style="font-family:Arial, sans-serif;font-weight:800;font-size:24px;color:#1e293b">MediVerse Hospital</div>
+                <div style="font-family:Arial, sans-serif;font-size:14px;color:#64748b;margin-top:4px">123 Health Avenue, Medical District</div>
+                <div style="font-family:Arial, sans-serif;font-size:14px;color:#64748b">Contact: +91-1800-000-0000</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-family:Arial, sans-serif;font-weight:700;font-size:20px;color:#00d4c8">PROFORMA INVOICE</div>
+              <div style="font-family:Arial, sans-serif;font-weight:700;color:#1e293b;margin-top:8px" id="pdf-date"></div>
+              <div style="font-family:Arial, sans-serif;font-size:12px;color:#64748b">Est. ID: #EST-<script>document.write(Math.floor(Math.random()*10000))</script></div>
+            </div>
+          </div>
+
+          <h3 id="est-proc-name" style="font-family:Arial, sans-serif;color:#1e293b;margin-bottom:8px;font-size:22px">Procedure Name</h3>
+          <p id="est-room-name" style="font-family:Arial, sans-serif;color:#64748b;margin-bottom:24px;font-size:14px">Room Type: Single Private Room</p>
+          
+          <table style="width:100%;border-collapse:collapse;margin-bottom:30px;font-family:Arial, sans-serif">
+            <thead>
+              <tr style="background:#f8fafc;color:#1e293b;text-align:left">
+                <th style="padding:14px;border:1px solid #cbd5e1;font-size:14px">Description</th>
+                <th style="padding:14px;border:1px solid #cbd5e1;text-align:right;width:150px;font-size:14px">Amount (INR)</th>
+              </tr>
+            </thead>
+            <tbody id="est-breakdown">
+              <!-- Dynamically populated -->
+            </tbody>
+            <tfoot>
+              <tr>
+                <td style="padding:14px;border:1px solid #cbd5e1;text-align:right;font-weight:700;color:#1e293b;font-size:16px">Estimated Subtotal</td>
+                <td id="est-subtotal" style="padding:14px;border:1px solid #cbd5e1;text-align:right;font-weight:700;color:#1e293b;font-size:16px">₹0</td>
+              </tr>
+              <tr id="est-insurance-row" style="display:none;background:#f0fdf4">
+                <td style="padding:14px;border:1px solid #cbd5e1;text-align:right;font-weight:700;color:#16a34a;font-size:16px">Est. Insurance Coverage (-80%)</td>
+                <td id="est-insurance-amt" style="padding:14px;border:1px solid #cbd5e1;text-align:right;font-weight:700;color:#16a34a;font-size:16px">-₹0</td>
+              </tr>
+              <tr style="background:#0f172a;color:#fff">
+                <td style="padding:16px;border:1px solid #0f172a;text-align:right;font-weight:700;font-size:18px">Estimated Patient Payable</td>
+                <td id="est-total" style="padding:16px;border:1px solid #0f172a;text-align:right;font-weight:700;font-size:18px">₹0</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div style="font-family:Arial, sans-serif;font-size:11px;color:#64748b;text-align:justify;line-height:1.6;padding:16px;background:#f8fafc;border-radius:8px">
+            <strong>Disclaimer:</strong> This is a provisional cost estimate based on standard procedures and average length of stay. The actual final bill may vary depending on the patient's specific medical condition, complications, extended stay, use of specialized medications/implants, or additional investigations required. This estimate does not guarantee insurance company approval. Validity of this estimate is 30 days from the date of issue.
+          </div>
+        </div>
+        
+        <div style="text-align:center;padding:24px;background:var(--bg-primary);border-top:1px solid var(--border-light)">
+          <button class="btn btn-primary btn-lg" onclick="downloadPdf()">
+            <i class="fa-solid fa-file-pdf"></i> Download PDF Estimate
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:16px;display:inline-flex">
+          <div class="logo-icon">🏥</div>
+          <div class="logo-text"><span class="logo-name">MediVerse</span><span class="logo-tagline">Hospital & Research</span></div>
+        </a>
+        <p class="footer-desc">Transparent pricing and clear communication for your peace of mind.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 MediVerse Hospital. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="fab-container">
+    <button id="whatsapp-btn" class="fab-btn fab-whatsapp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+    <button id="chat-fab" class="fab-btn fab-chat" aria-label="AI Chat"><i class="fa-solid fa-robot"></i></button>
+  </div>
+  <div class="chat-widget" id="chat-widget">
+    <div class="widget-header">
+      <div class="widget-avatar"><i class="fa-solid fa-robot"></i></div>
+      <div><div class="widget-title">MedBot AI</div><div class="widget-subtitle">Ask me anything</div></div>
+      <button class="widget-close" id="widget-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="widget-messages" id="widget-messages" role="log" aria-live="polite"></div>
+    <div class="widget-input-area">
+      <input type="text" class="widget-input" id="widget-input" placeholder="Type a message..." aria-label="Chat message">
+      <button class="widget-send" id="widget-send" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <div id="doctor-modal" class="modal-overlay"></div>
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('pdf-date').textContent = new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' });
+    });
+
+    const costData = {
+      cabg: { name: 'Coronary Artery Bypass Grafting (CABG)', LOS: 7, OT: 80000, Surgeon: 150000, Anaesthesia: 25000, Implants: 0, Medicines: 40000 },
+      knee: { name: 'Total Knee Replacement (Unilateral)', LOS: 5, OT: 60000, Surgeon: 120000, Anaesthesia: 20000, Implants: 85000, Medicines: 25000 },
+      cataract: { name: 'Cataract Surgery (Phacoemulsification)', LOS: 1, OT: 15000, Surgeon: 25000, Anaesthesia: 5000, Implants: 15000, Medicines: 5000 },
+      gallbladder: { name: 'Laparoscopic Cholecystectomy', LOS: 2, OT: 40000, Surgeon: 60000, Anaesthesia: 15000, Implants: 0, Medicines: 15000 },
+      maternity: { name: 'Normal Delivery (Maternity)', LOS: 2, OT: 20000, Surgeon: 40000, Anaesthesia: 0, Implants: 0, Medicines: 10000 }
+    };
+
+    const roomRates = {
+      general: 2500,
+      twin: 4500,
+      private: 8000,
+      suite: 15000
+    };
+    
+    const roomNames = {
+      general: 'General Ward',
+      twin: 'Twin Sharing',
+      private: 'Single Private Room',
+      suite: 'Deluxe Suite'
+    };
+
+    function calculateEstimate() {
+      const procKey = document.getElementById('procedure-select').value;
+      if (procKey === 'none') {
+        document.getElementById('estimate-result').style.display = 'none';
+        return;
+      }
+      
+      const roomKey = document.getElementById('room-select').value;
+      const hasInsurance = document.getElementById('insurance-check').checked;
+      
+      const proc = costData[procKey];
+      const roomRate = roomRates[roomKey];
+      
+      const roomTotal = proc.LOS * roomRate;
+      const nursingTotal = proc.LOS * (roomRate * 0.2); // Nursing is 20% of room rent
+      
+      const items = [
+        { desc: `Room Rent (${roomNames[roomKey]} x ${proc.LOS} days)`, amt: roomTotal },
+        { desc: `Nursing Charges (${proc.LOS} days)`, amt: nursingTotal },
+        { desc: 'OT & Equipment Charges', amt: proc.OT },
+        { desc: 'Surgeon & Physician Fees', amt: proc.Surgeon },
+        { desc: 'Anaesthesia Charges', amt: proc.Anaesthesia }
+      ];
+      if (proc.Implants > 0) items.push({ desc: 'Implants / Consumables', amt: proc.Implants });
+      items.push({ desc: 'Medicines & Diagnostics', amt: proc.Medicines });
+      
+      let subtotal = 0;
+      let tbody = '';
+      
+      items.forEach(item => {
+        subtotal += item.amt;
+        tbody += `<tr>
+          <td style="padding:14px;border:1px solid #cbd5e1;font-size:14px;color:#334155">${item.desc}</td>
+          <td style="padding:14px;border:1px solid #cbd5e1;text-align:right;font-size:14px;color:#334155">₹${item.amt.toLocaleString('en-IN')}</td>
+        </tr>`;
+      });
+      
+      document.getElementById('est-proc-name').textContent = proc.name;
+      document.getElementById('est-room-name').textContent = `Room Type: ${roomNames[roomKey]}`;
+      document.getElementById('est-breakdown').innerHTML = tbody;
+      document.getElementById('est-subtotal').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+      
+      if (hasInsurance) {
+        const insCoverage = subtotal * 0.8;
+        const patientPayable = subtotal - insCoverage;
+        document.getElementById('est-insurance-row').style.display = 'table-row';
+        document.getElementById('est-insurance-amt').textContent = `-₹${insCoverage.toLocaleString('en-IN')}`;
+        document.getElementById('est-total').textContent = `₹${patientPayable.toLocaleString('en-IN')}`;
+      } else {
+        document.getElementById('est-insurance-row').style.display = 'none';
+        document.getElementById('est-total').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+      }
+      
+      document.getElementById('estimate-result').style.display = 'block';
+      setTimeout(() => {
+        document.getElementById('estimate-result').style.animation = 'none';
+        document.getElementById('estimate-result').offsetHeight;
+        document.getElementById('estimate-result').style.animation = 'fadeInUp 0.5s ease forwards';
+      }, 10);
+    }
+    
+    function downloadPdf() {
+      const element = document.getElementById('pdf-content');
+      const procKey = document.getElementById('procedure-select').value;
+      const procName = costData[procKey]?.name || 'Estimate';
+      
+      const opt = {
+        margin:       0.5,
+        filename:     `MediVerse_Cost_Estimate_${procName.replace(/\s+/g, '_')}.pdf`,
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2 },
+        jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+      };
+      
+      if(window.showToast) window.showToast('Generating PDF', 'Your download will begin shortly.', 'info');
+      
+      html2pdf().set(opt).from(element).save().then(() => {
+        if(window.showToast) window.showToast('Success', 'PDF Downloaded Successfully', 'success');
+      });
+    }
+  </script>
+</body>
+</html>
